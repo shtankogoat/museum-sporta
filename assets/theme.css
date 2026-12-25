@@ -140,3 +140,5 @@ html body .medal .orbit{bottom:82px}
 html body .medal .cap{bottom:54px}
 @media(max-width:900px){html body .medal .stage{height:400px}html body .medal .orbit{bottom:96px}}
 html body .h2 em{font-style:normal;font-weight:800}
+html body header .hr .sup{background:#fff;color:var(--blue)}
+html body header .hr .sup:hover{background:var(--tint2)}
