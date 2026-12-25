@@ -303,35 +303,78 @@ nav{gap:clamp(12px,1.4vw,26px);white-space:nowrap}
 .vtips button:hover{border-color:var(--gold);box-shadow:0 14px 28px rgba(2,89,228,.16)}
 @media(max-width:1200px){.vcase{grid-template-columns:repeat(4,minmax(0,1fr))}.vtips{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:640px){.vcase{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}.vtips{grid-template-columns:repeat(2,minmax(0,1fr))}.slot{min-height:170px}.slot .it img{height:120px}.vtop b{font-size:40px}}
+/*nav-groups*/
+nav .dd{position:relative}
+nav .dd>a{display:block}
+nav .sub{font-size:14px;line-height:1.4;position:absolute;top:100%;left:-18px;min-width:250px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;box-shadow:0 22px 50px rgba(2,72,185,.18);opacity:0;visibility:hidden;transform:translateY(6px);transition:.18s;z-index:40}
+nav .dd:hover .sub,nav .dd:focus-within .sub{opacity:1;visibility:visible;transform:none}
+nav .sub a{padding:9px 12px;border:0;border-radius:10px}
+nav .sub a:hover{background:#eef4ff}
+.hr .sup{height:42px;display:flex;align-items:center;padding:0 18px;border-radius:99px;background:var(--gold);color:#fff;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap;transition:.2s}
+.hr .sup:hover{background:var(--gold2);transform:translateY(-1px)}
+.hr .me{width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s}
+.hr .me:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+.menu>.x{flex:none}
+.menu .dd{border-bottom:1px solid var(--line);padding:14px 0}
+.menu .dd>a{font-size:26px;border:0;padding:4px 0;display:block}
+.menu .sub{display:flex;flex-wrap:wrap;gap:4px 18px}
+.menu .sub a{font-size:15px;border:0;padding:6px 0}
+@media(max-width:1540px){.fav-btn span{display:none}}
+@media(max-width:1420px){nav{display:flex;font-size:13.5px}.burger{display:none}}
+@media(max-width:1180px){nav{display:none}.burger{display:flex}}
+@media(max-width:560px){.hr .sup{display:none}.hr{gap:6px}}
+/*/nav-groups*/
+/*home-portal*/
+#news,#services,#join{padding:32px 0}
+.hh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.hh .h2{margin:0}
+.hg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hc{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:20px;text-decoration:none;transition:.25s;cursor:pointer}
+.hc:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 18px 36px rgba(1,58,148,.16)}
+.hc img{width:100%;height:210px;object-fit:cover;border-radius:12px}
+.hc small{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.hc h3{font-size:20px;line-height:1.25}.hc p{font-size:15px;color:var(--mute)}.hc .go{margin-top:auto}
+@media(max-width:1000px){.hg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.hg{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
 
 <header><div class="wrap">
   <a class="logo" href="#top"><i></i><span>Современный<br>музей спорта</span></a>
-  <nav id="nav"><a href="pages/expo/index.html">Экспозиция</a><a href="pages/vist/index.html">Выставки</a><a href="pages/dcsport/index.html">Диалог-Конверсия и спорт</a><a href="pages/museum/index.html">О музее</a><a href="pages/expo/guestbook/index.html">Отзывы</a><a href="history/index.html">История</a><a href="#visit">Посетить</a></nav>
+  <nav id="nav"><div class="dd"><a href="about/index.html">О музее</a><div class="sub"><a href="about/index.html">О СМС</a><a href="pages/museum/index.html">Музей</a><a href="history/index.html">История учредителя</a><a href="pages/dcsport/index.html">Диалог-Конверсия и спорт</a><a href="about/principles.html">Принципы и методология</a><a href="about/ssr.html">Премия ССР</a><a href="pages/expo/guestbook/index.html">Отзывы</a><a href="about/contacts.html">Контакты</a></div></div><div class="dd"><a href="catalog/index.html">Коллекции</a><div class="sub"><a href="catalog/index.html">Каталог и поиск</a><a href="pages/expo/index.html">Экспозиция</a><a href="catalog/exhibits.html">Экспонаты</a><a href="catalog/offer.html">Предложить материал</a></div></div><div class="dd"><a href="exhibitions/index.html">Выставки</a><div class="sub"><a href="exhibitions/index.html">Готовые выставки</a><a href="pages/vist/index.html">Выставки музея</a><a href="pages/mobile-expo/index.html">Мобильные выставки</a><a href="portfolio/index.html">Портфолио проектов</a></div></div><div class="dd"><a href="services/index.html">Услуги</a></div><div class="dd"><a href="news/index.html">Медиа</a><div class="sub"><a href="news/index.html">Новости</a><a href="news/events.html">Афиша</a><a href="news/articles.html">Статьи</a><a href="subscribe/index.html">Подписка</a></div></div><div class="dd"><a href="union/index.html">Союз музеев</a></div><div class="dd"><a href="shop/index.html">Магазин</a></div><div class="dd"><a href="visit/index.html">Посетить</a></div></nav>
   <div class="hr"><button class="fav-btn" id="favBtn" aria-label="Моя витрина">★ <span>Моя витрина</span> <b id="favN">0</b></button>
+  <a class="sup" href="support/index.html">Поддержать</a><a class="me" href="account/index.html" aria-label="Личный кабинет"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
   <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu">☰</button></div>
 </div></header>
 <div class="menu" id="menu"><button class="x" id="menuX" aria-label="Закрыть меню">×</button></div>
 
 <main id="top">
-<section class="hero">
+<section class="hero th-hero">
   <div class="wrap">
-    <div>
-      <div class="eyebrow">Основан в 2004 году · Москва</div>
-      <h1>Страна<br>в <em>медалях</em></h1>
-      <p>Медали, знаки, талисманы и турниры: свидетельства славной истории российского спорта. Откройте любой зал и рассмотрите каждый экспонат.</p>
-      <div class="cta"><a class="btn" href="#halls">Войти в музей →</a><a class="btn ghost" href="#game">Сыграть с коллекцией</a></div>
-    </div>
-    <div class="stage">
+    <h1 class="h2">Страна в <em>медалях</em></h1>
+    <div class="th-pills"><span>Основан в 2004 году</span><span>Москва</span><span>Патрон — Олимпийский комитет России</span></div>
+    <nav class="th-tabs" aria-label="Разделы"><a href="catalog/index.html"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></i>Каталог</a><a href="catalog/exhibits.html"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="M8 10L5 3h5l2 5 2-5h5l-3 7"/></svg></i>Экспонаты</a><a href="exhibitions/index.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 14l5-4 4 3 4-5 5 6M8 22l4-4 4 4"/></svg></i>Выставки</a><a href="services/index.html"><i><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg></i>Услуги</a><a href="visit/index.html"><i><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9M10 10v9M14 10v9M19 10v9M3 20h18"/></svg></i>Посетить</a><a href="news/index.html"><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></i>Новости</a><a href="shop/index.html"><i><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 016 0v2"/></svg></i>Магазин</a><a href="support/index.html"><i><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></svg></i>Поддержать</a></nav>
+    <form class="th-search" action="catalog/index.html" method="get">
+      <input name="q" placeholder="Фамилия, вид спорта, турнир, награда" aria-label="Что найти">
+      <select name="sport" aria-label="Вид спорта"><option value="">Все виды спорта</option><option>Хоккей</option><option>Футбол</option><option>Лёгкая атлетика</option><option>Спортивная гимнастика</option><option>Фигурное катание</option><option>Фехтование</option><option>Теннис</option><option>Плавание</option><option>Биатлон</option><option>Лыжные гонки</option></select>
+      <select name="type" aria-label="Тип"><option value="">Все разделы</option><option>Коллекция</option><option>Персона</option><option>Награда</option><option>Событие</option><option>Организация</option></select>
+      <button type="submit">Найти в каталоге</button>
+    </form>
+    <div class="th-quick"><a href="catalog/index.html?sport=%D0%A5%D0%BE%D0%BA%D0%BA%D0%B5%D0%B9">Хоккей</a><a href="catalog/index.html?sport=%D0%A4%D1%83%D1%82%D0%B1%D0%BE%D0%BB">Футбол</a><a href="catalog/index.html?q=1980">Москва-1980</a><a href="catalog/index.html?q=%D0%A6%D0%A1%D0%9A%D0%90">ЦСКА</a></div>
+  </div>
+</section>
+
+<section class="th-news"><div class="wrap"><a class="th-banner" href="news/era-studencheskogo-sporta.html"><div><h2>«Эра студенческого спорта» в Университете «Синергия»</h2><p>Выставка о Всемирных фестивалях молодёжи, универсиадах и обществе «Буревестник». 1–31 октября 2026 года.</p><span class="btn">Читать новость</span></div><img src="news/img/stud-1.webp" alt=""></a></div></section>
+<section class="medal"><div class="wrap">
+  <div><h2 class="h2">Крутите <em>медаль</em></h2><p class="lead">Медали, знаки, талисманы и турниры: свидетельства славной истории российского спорта. Откройте любой зал и рассмотрите каждый экспонат.</p>
+  <div class="cta"><a class="btn" href="#halls">Войти в музей →</a><a class="btn ghost" href="#game">Сыграть с коллекцией</a></div></div>
+  <div class="stage">
       <div class="orbit" id="orbit"></div>
-      <model-viewer class="coin" id="coin" camera-controls disable-pan interaction-prompt="none" environment-image="neutral" exposure="1.05" touch-action="pan-y" interpolation-decay="60"></model-viewer>
+      <model-viewer class="coin" id="coin" camera-controls disable-pan disable-zoom interaction-prompt="none" environment-image="neutral" exposure="1.05" touch-action="pan-y" interpolation-decay="60"></model-viewer>
       <div class="cap" id="ccap"></div>
       <div class="picks" id="picks"></div>
     </div>
-  </div>
-</section>
+</div></section>
 
 <div class="ticker" aria-hidden="true"><div id="t1"></div></div>
 
@@ -391,6 +434,11 @@ nav{gap:clamp(12px,1.4vw,26px);white-space:nowrap}
   </div>
 </div></section>
 
+<!--portal-->
+<section id="news"><div class="wrap"><div class="hh"><h2 class="h2">Новости <em>музея</em></h2><a class="btn ghost" href="news/index.html">Все новости и афиша →</a></div><div class="hg"><a class="hc" href="news/era-studencheskogo-sporta.html"><img src="news/img/stud-1.webp" alt="" loading="lazy"><small>1 октября 2026</small><h3>В Университете «Синергия» открылась выставка «Эра студенческого спорта»</h3></a><a class="hc" href="news/yunyj-aktivist-sporta.html"><img src="news/img/aktivist-1.webp" alt="" loading="lazy"><small>22 июля 2026</small><h3>В Госдуме обсудили идею возрождения исторического спортивного звания</h3></a><a class="hc" href="news/novye-eksponaty.html"><img src="news/img/dar-1.webp" alt="" loading="lazy"><small>2026 год</small><h3>Пополнение коллекции Современного музея спорта новыми экспонатами</h3></a><a class="hc" href="news/plenum-dinamo.html"><img src="news/img/dinamo-1.webp" alt="" loading="lazy"><small>23 апреля 2026</small><h3>Выставка Современного музея спорта на II Пленуме ЦС Общества «Динамо»</h3></a></div></div></section>
+<section id="services"><div class="wrap"><div class="hh"><h2 class="h2">Что мы <em>делаем</em></h2></div><div class="hg"><a class="hc" href="services/index.html"><h3>Услуги</h3><p>Выставки под ключ и в аренду, личные коллекции, концепция и дизайн музея, реплики экспонатов.</p><span class="go">Открыть →</span></a><a class="hc" href="exhibitions/index.html"><h3>Готовые выставки</h3><p>Передвижные и временные экспозиции для школ, компаний и регионов.</p><span class="go">Открыть →</span></a><a class="hc" href="catalog/index.html"><h3>Каталог коллекций</h3><p>Поиск по видам спорта, периодам, персонам, наградам и организациям.</p><span class="go">Открыть →</span></a><a class="hc" href="shop/index.html"><h3>Магазин</h3><p>Сувениры и продукция музея с доставкой.</p><span class="go">Открыть →</span></a></div></div></section>
+<section id="join"><div class="wrap"><div class="hh"><h2 class="h2">Участвуйте <em>вместе с нами</em></h2></div><div class="hg"><a class="hc" href="support/index.html"><h3>Поддержать музей</h3><p>Разовое или регулярное пожертвование, патронаж экспоната.</p><span class="go">Открыть →</span></a><a class="hc" href="support/partners.html"><h3>Партнёрам и меценатам</h3><p>Спонсорские пакеты и совместные выставки.</p><span class="go">Открыть →</span></a><a class="hc" href="union/index.html"><h3>Союз музеев спорта</h3><p>Реестр и карта музеев, заявки на вступление.</p><span class="go">Открыть →</span></a><a class="hc" href="subscribe/index.html"><h3>Подписка</h3><p>Расширенные материалы, изображения и скидки на услуги.</p><span class="go">Открыть →</span></a></div></div></section>
+<!--/portal-->
 <section id="history"><div class="wrap">
   <a class="hist" href="history/index.html">
     <div><div class="eyebrow">История учредителя</div>
@@ -423,7 +471,7 @@ nav{gap:clamp(12px,1.4vw,26px);white-space:nowrap}
 </div>
 
 <script src="assets/museum/data.js"></script>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js" integrity="sha384-sr9b4Ux0WhAUGclJ0ym0FSY2zSOMmNSn0bP/SA0e6bNCrpn/5W3QL8mm+LdlQMKw" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const D=window.MUSEUM||{};
@@ -435,7 +483,7 @@ const PHOTO=new Set(['vist','tar','fir','sud','msk','judo','velo']);
 const pick=(k,ids)=>ids.map(i=>get(k)[i]).filter(Boolean);
 
 /* menu */
-$('#nav').querySelectorAll('a').forEach(a=>$('#menu').appendChild(a.cloneNode(true)));
+[...$('#nav').children].forEach(a=>$('#menu').appendChild(a.cloneNode(true)));
 function menu(on){$('#menu').classList.toggle('on',on);$('#burger').setAttribute('aria-expanded',on);lock();(on?$('#menuX'):$('#burger')).focus({preventScroll:true})}
 $('#burger').onclick=()=>menu(true);
 $('#menu').onclick=e=>{if(e.target.closest('a,#menuX'))menu(false)};

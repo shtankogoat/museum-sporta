@@ -1,0 +1,142 @@
+/* Layout in the manner of tutu.ru, in the museum's blue and white (2026-12-25). Loaded last on every page. */
+:root{--blue:#0259e4;--blue2:#0248b9;--tint:#eef3fd;--tint2:#e2ebfc;--r:22px}
+html body{background:#fff}
+html body .wrap{max-width:1380px;margin:0 auto;padding-left:clamp(14px,2vw,22px);padding-right:clamp(14px,2vw,22px)}
+html body section{background:#fff;padding:26px 0}
+
+/* header on the blue block */
+html body header{padding:14px 0;color:#fff}
+html body header .logo{color:#fff}
+html body header .logo i{border-radius:12px;box-shadow:0 0 0 2px #fff}
+header nav>.dd>a{color:#fff;border-color:transparent}
+header nav>.dd>a:hover,header nav>.dd>a.on{color:#fff;border-color:#fff}
+header nav .sub{color:#131519;border:0;border-radius:16px}
+header nav .sub a{color:#131519}
+header nav .sub a:hover{color:var(--blue)}
+html body header .fav-btn,html body header .burger{background:rgba(255,255,255,.16);border-color:transparent;color:#fff;border-radius:12px}
+html body header .fav-btn b{color:#fff}
+html body header .fav-btn:hover,html body header .burger:hover{background:rgba(255,255,255,.3);color:#fff}
+html body header .sup{background:#fff;color:var(--blue);border-radius:12px}
+html body header .sup:hover{background:var(--tint2)}
+html body header .me{background:#fff;color:var(--blue);border-color:#fff;border-radius:12px}
+
+/* blue first screen with the white sheet coming up over it */
+html body main>section.phead,html body main>section.hero{position:relative;background:var(--blue);color:#fff;padding:96px 0 62px;min-height:0;overflow:hidden}
+main>section.phead::after,main>section.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:30px;background:#fff;border-radius:32px 32px 0 0}
+main>.phead .h2,main>.phead h1,main>.hero h1{color:#fff;margin-bottom:10px}
+main>.phead em,main>.hero em{color:#fff}
+main>.phead .eyebrow,main>.hero .eyebrow{color:#cfe0ff}
+main>.phead .lead,main>.phead>.wrap>p,main>.phead .head p,main>.hero p{color:#e3edff}
+main>.phead .crumbs,main>.phead .crumbs a,main>.phead .crumbs span,main>.phead .eyebrow a{color:#cfe0ff}
+main>.phead .crumbs a:hover{color:#fff}
+main>.phead .rights{color:#cfe0ff}
+main>.phead .chip{background:#fff;color:#131519;border-color:#fff}
+main>.phead .chip:hover{color:var(--blue)}
+main>.phead .chip.on{background:var(--blue2);color:#fff;border-color:#fff}
+html body main>.phead .btn,html body main>.hero .btn{background:#fff;color:var(--blue);box-shadow:none}
+html body main>.phead .btn.ghost,html body main>.hero .btn.ghost{background:rgba(255,255,255,.16);color:#fff}
+main>.phead .card,main>.phead .form,main>.phead .lockbox{color:#131519}
+main>.phead .card p{color:var(--mute)}
+main>.phead :is(nav,.anchors,[class*=anch]) a{color:#fff;border-color:rgba(255,255,255,.4)}
+
+/* type */
+html body .h2{font-size:clamp(28px,2.9vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:6px 0 10px}
+html body h1.h2{font-size:clamp(30px,3.2vw,44px)}
+html body h1 em,html body h2 em{font-style:normal;font-weight:inherit}
+html body .head{margin-bottom:20px}
+
+/* controls */
+html body .btn{border-radius:12px;padding:12px 22px}
+html body .btn.sm{padding:9px 16px;border-radius:10px}
+html body .btn.ghost{background:var(--tint);box-shadow:none;color:#131519}
+html body .btn.ghost:hover{background:var(--tint2);color:var(--blue)}
+html body .chip{border-radius:12px;border-color:transparent;background:var(--tint)}
+html body .chip:hover{background:var(--tint2);border-color:transparent}
+html body .chip.on{background:var(--blue);color:#fff}
+html body .ar{box-shadow:0 6px 18px rgba(1,42,109,.18);border:0;background:#fff}
+html body .ar:hover{background:var(--blue)}
+
+/* cards are soft tinted tiles, no outlines */
+html body :is(.card,.hc,.vc,.tc,.hall,.story,.spc,.feat,.item,.lk,.vid,.video,.dl,.note-card,.gal figure,.guest article,.pn a,.names li,.form,.lockbox){border-color:transparent;background:var(--tint);border-radius:var(--r)}
+html body :is(a.card,button.card,.hc,.hall,.tc,.lk,.pn a):hover{border-color:var(--blue);box-shadow:0 14px 30px rgba(1,58,148,.16)}
+html body .names li{border-radius:14px}
+html body :is(.card,.form,.hc,.vc) :is(input,select,textarea){border-color:transparent;border-radius:12px}
+html body :is(input,select,textarea):hover,html body :is(input,textarea,select):focus{border-color:var(--blue)}
+html body .card .btn.ghost,html body .lockbox .btn.ghost,html body .vc .btn.ghost{background:#fff}
+html body .hall .art{background:#fff;margin:10px 10px 0;border-radius:16px}
+html body .hall .tx{border:0}
+html body .toast{border-radius:14px}
+html body :is(.facts,.facts div){border:0}
+html body .facts{gap:14px}
+html body .facts div{background:var(--tint);border-radius:var(--r);padding:22px 24px}
+html body .ticker{border:0;background:#fff}
+
+/* rounded blue footer */
+html body footer.bf{border-radius:32px 32px 0 0;margin-top:30px}
+html body footer.bf .cols,html body footer.bf .low{max-width:1336px;margin-left:auto;margin-right:auto}
+
+/* main page */
+.th-pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 26px}
+.th-pills span{background:rgba(255,255,255,.18);border-radius:10px;padding:6px 12px;font-weight:700;font-size:14px}
+.th-tabs{display:flex;flex-wrap:wrap;gap:6px 10px;margin-bottom:18px}
+.th-tabs a{width:112px;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.th-tabs i{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s}
+.th-tabs svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.th-tabs a:hover i{background:var(--blue2);transform:translateY(-3px)}
+.th-search{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:2px;background:#9cc0ff;padding:2px;border-radius:14px}
+html body .th-search :is(input,select){height:58px;border:0;border-radius:0;background:#fff;color:#131519;width:100%;padding:0 18px;font:500 16px Manrope,system-ui,sans-serif}
+.th-search>:first-child{border-radius:12px 0 0 12px!important}
+html body .th-search button{height:58px;padding:0 30px;border-radius:0 12px 12px 0;background:var(--blue2);color:#fff;font-weight:800;cursor:pointer}
+html body .th-search button:hover{background:#013a96}
+.th-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.th-quick a{background:#fff;color:#131519;border-radius:9px;padding:4px 11px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.th-quick a:hover{color:var(--blue);background:var(--tint2)}
+.th-banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--tint);border-radius:var(--r);overflow:hidden;text-decoration:none;cursor:pointer;transition:.25s}
+.th-banner:hover{box-shadow:0 14px 30px rgba(1,58,148,.16)}
+.th-banner>div{padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+.th-banner h2{font-size:clamp(22px,2.2vw,30px);line-height:1.2}
+.th-banner p{color:var(--mute)}
+.th-banner img{width:100%;height:100%;min-height:240px;max-height:320px;object-fit:cover;border-radius:var(--r)}
+html body .medal .wrap{background:var(--tint);border-radius:var(--r);max-width:1336px;width:calc(100% - clamp(28px,4vw,44px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding:24px 32px}
+html body .medal .stage{height:430px}
+html body .medal .coin{width:260px;height:270px}
+html body .medal .cta{margin-top:18px}
+/* coloured panels holding a row of white cards */
+html body #halls>.wrap,html body #services>.wrap,html body #tours>.wrap{background:var(--tint);border-radius:32px;max-width:1336px;width:calc(100% - clamp(28px,4vw,44px));padding:26px clamp(14px,2vw,26px)}
+html body #services>.wrap{background:var(--blue)}
+html body #services .h2,html body #services .h2 em{color:#fff}
+html body :is(#halls,#services,#tours) :is(.hall,.hc,.tc){background:#fff}
+@media(max-width:900px){.th-banner,html body .medal .wrap{grid-template-columns:minmax(0,1fr)}.th-banner img{max-height:230px}.th-search{grid-template-columns:1fr 1fr}.th-search>:first-child{grid-column:1/-1;border-radius:12px 12px 0 0!important}html body .th-search button{grid-column:1/-1;border-radius:0 0 12px 12px}.th-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.th-tabs a{width:auto;font-size:12px}.th-tabs i{width:52px;height:52px}html body .medal .wrap{padding:18px}html body .medal .stage{height:360px}}
+html body main>.th-hero{display:block}
+html body main>.th-hero>.wrap{display:block;width:auto}
+html body main>section.phead.phead{background:var(--blue);padding:96px 0 62px}
+html body .facts div{padding:22px 24px!important;border:0!important}
+
+/* one narrow centred column: nothing runs edge to edge except the blue top and footer */
+html body .wrap{max-width:1240px}
+html body .medal .wrap,html body #halls>.wrap,html body #services>.wrap,html body #tours>.wrap{max-width:1196px}
+html body footer.bf .cols,html body footer.bf .low{max-width:1196px}
+html body :is(.ticker,.strip){max-width:1196px;width:calc(100% - clamp(28px,4vw,44px));margin-left:auto;margin-right:auto}
+html body .ticker{background:var(--tint);border-radius:var(--r);padding:14px 0;overflow:hidden}
+html body .ticker img{mix-blend-mode:multiply}
+html body .strip{padding-left:0;padding-right:0}
+html body .strip{scrollbar-width:none;gap:12px}
+html body main>section.phead :is(p,li,span,strong,em,b,small,h3,h4):not(.card *,.form *,.lockbox *,.chip,.chip *,.btn,.btn *,.hc *,.vc *){color:#e3edff}
+html body main>section.phead a:not(.btn,.chip,.card,.card *,.hc,.hc *,.lockbox *,.vc *){color:#fff}
+
+/* each badge sits on its own card; no shared background behind the row */
+html body .ticker{background:none;padding:0;border-radius:0}
+html body .ticker button{background:var(--tint);border-radius:18px;width:120px;height:108px;margin-right:12px;padding:12px}
+html body .ticker button:hover{background:var(--tint2);transform:translateY(-3px)}
+html body .strip button{background:var(--tint);border-radius:var(--r);border-bottom-width:5px;padding:18px;flex-basis:188px;height:200px}
+html body .strip button:hover{box-shadow:0 12px 24px rgba(1,58,148,.16)}
+html body :is(.strip,.ticker) img{mix-blend-mode:multiply}
+/* history keeps the same column */
+html body main>:is(.hall,.tabs),html body .halls~.hall{width:calc(100% - clamp(28px,4vw,44px));max-width:1196px;margin-left:auto;margin-right:auto}
+html body main>.hall>*{min-width:0;max-width:100%}
+html body main>.ticker{margin-top:26px}
+html body .medal .stage{height:480px}
+html body .medal .orbit{bottom:82px}
+html body .medal .cap{bottom:54px}
+@media(max-width:900px){html body .medal .stage{height:400px}html body .medal .orbit{bottom:96px}}
+html body .h2 em{font-style:normal;font-weight:800}

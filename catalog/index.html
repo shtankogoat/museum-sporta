@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог и поиск по коллекциям — Современный музей спорта</title>
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site/site.css">
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body class="inner portal" data-root="../">
+<header><div class="wrap">
+  <a class="logo" href="../index.html"><i></i><span>Современный<br>музей спорта</span></a>
+  <nav id="nav"><div class="dd"><a href="../about/index.html">О музее</a><div class="sub"><a href="../about/index.html">О СМС</a><a href="../pages/museum/index.html">Музей</a><a href="../history/index.html">История учредителя</a><a href="../pages/dcsport/index.html">Диалог-Конверсия и спорт</a><a href="../about/principles.html">Принципы и методология</a><a href="../about/ssr.html">Премия ССР</a><a href="../pages/expo/guestbook/index.html">Отзывы</a><a href="../about/contacts.html">Контакты</a></div></div><div class="dd"><a class="on" href="../catalog/index.html">Коллекции</a><div class="sub"><a class="on" href="../catalog/index.html">Каталог и поиск</a><a href="../pages/expo/index.html">Экспозиция</a><a href="../catalog/exhibits.html">Экспонаты</a><a href="../catalog/offer.html">Предложить материал</a></div></div><div class="dd"><a href="../exhibitions/index.html">Выставки</a><div class="sub"><a href="../exhibitions/index.html">Готовые выставки</a><a href="../pages/vist/index.html">Выставки музея</a><a href="../pages/mobile-expo/index.html">Мобильные выставки</a><a href="../portfolio/index.html">Портфолио проектов</a></div></div><div class="dd"><a href="../services/index.html">Услуги</a></div><div class="dd"><a href="../news/index.html">Медиа</a><div class="sub"><a href="../news/index.html">Новости</a><a href="../news/events.html">Афиша</a><a href="../news/articles.html">Статьи</a><a href="../subscribe/index.html">Подписка</a></div></div><div class="dd"><a href="../union/index.html">Союз музеев</a></div><div class="dd"><a href="../shop/index.html">Магазин</a></div><div class="dd"><a href="../visit/index.html">Посетить</a></div></nav>
+  <div class="hr"><a class="fav-btn" id="favBtn" aria-label="Моя витрина" href="../index.html#vitrine">★ <span>Моя витрина</span> <b id="favN">0</b></a>
+  <a class="sup" href="../support/index.html">Поддержать</a><a class="me" href="../account/index.html" aria-label="Личный кабинет"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu">☰</button></div>
+</div></header>
+<div class="menu" id="menu"><button class="x" id="menuX" aria-label="Закрыть меню">×</button><div class="dd"><a href="../about/index.html">О музее</a><div class="sub"><a href="../about/index.html">О СМС</a><a href="../pages/museum/index.html">Музей</a><a href="../history/index.html">История учредителя</a><a href="../pages/dcsport/index.html">Диалог-Конверсия и спорт</a><a href="../about/principles.html">Принципы и методология</a><a href="../about/ssr.html">Премия ССР</a><a href="../pages/expo/guestbook/index.html">Отзывы</a><a href="../about/contacts.html">Контакты</a></div></div><div class="dd"><a href="../catalog/index.html">Коллекции</a><div class="sub"><a href="../catalog/index.html">Каталог и поиск</a><a href="../pages/expo/index.html">Экспозиция</a><a href="../catalog/exhibits.html">Экспонаты</a><a href="../catalog/offer.html">Предложить материал</a></div></div><div class="dd"><a href="../exhibitions/index.html">Выставки</a><div class="sub"><a href="../exhibitions/index.html">Готовые выставки</a><a href="../pages/vist/index.html">Выставки музея</a><a href="../pages/mobile-expo/index.html">Мобильные выставки</a><a href="../portfolio/index.html">Портфолио проектов</a></div></div><div class="dd"><a href="../services/index.html">Услуги</a></div><div class="dd"><a href="../news/index.html">Медиа</a><div class="sub"><a href="../news/index.html">Новости</a><a href="../news/events.html">Афиша</a><a href="../news/articles.html">Статьи</a><a href="../subscribe/index.html">Подписка</a></div></div><div class="dd"><a href="../union/index.html">Союз музеев</a></div><div class="dd"><a href="../shop/index.html">Магазин</a></div><div class="dd"><a href="../visit/index.html">Посетить</a></div></div>
+<main id="top">
+<script src="../assets/portal.js"></script>
+
+<style>
+.cat-f{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.cat-f label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800;min-width:0}
+.cat-f .cat-q{grid-column:1/-1}
+.cat-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:18px 0}
+.cat-bar b{font-size:18px}
+.cat-act{display:flex;flex-wrap:wrap;gap:8px}
+.cat-sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cat-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));grid-auto-rows:minmax(124px,auto);grid-auto-flow:dense}
+.cat-g .card{padding:16px 18px;gap:6px}
+.cat-g .card.cat-img{grid-row:span 3;padding:14px}
+.cat-img .wm{display:block;flex:1;min-height:200px}
+.cat-img img{position:absolute;inset:0;width:100%;height:100%;object-position:50% 20%}
+.card.cat-c h3{font-size:17px;overflow-wrap:anywhere}
+.cat-c p{font-size:13.5px}
+.cat-note{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;margin-top:18px}
+@media(max-width:1100px){.cat-f{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.cat-f{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat-g .card,.cat-g .card.cat-img{padding:12px}.cat-g .card.cat-img{grid-row:span 2}.cat-img .wm{min-height:150px}.cat-img .wm::after{font-size:8.5px;right:6px;bottom:6px}}
+</style>
+<section class="phead"><div class="wrap"><div class="eyebrow">Коллекции и история спорта</div><h1 class="h2">Каталог <em>и поиск</em></h1><p class="lead">Коллекции, персоны, награды, организации, события и спортивные производители из материалов Современного музея спорта. Фильтры сохраняются в адресе страницы: ссылкой на подборку можно поделиться.</p></div></section>
+<section><div class="wrap">
+  <form class="cat-f" id="catF" role="search">
+    <label class="cat-q">Поиск по тексту<input type="search" name="q" placeholder="Фамилия, вид спорта, турнир, награда…" autocomplete="off"></label>
+    <label>Тип<select name="type"><option value="">Все типы</option></select></label>
+    <label>Вид спорта<select name="sport"><option value="">Все виды</option></select></label>
+    <label>Период<select name="period"><option value="">Любой</option></select></label>
+    <label>Регион / город<select name="city"><option value="">Любой</option></select></label>
+    <label>Персона<select name="person"><option value="">Все персоны</option></select></label>
+    <label>Организация<select name="org"><option value="">Все организации</option></select></label>
+  </form>
+  <div class="cat-sets" id="catSets"></div>
+  <div class="cat-bar"><b id="catN" aria-live="polite"></b><span class="cat-act"><button class="btn sm ghost" type="button" id="catReset">Сбросить фильтры</button> <a class="btn sm" href="../catalog/offer.html">Предложить материал</a></span></div>
+  <div class="cat-g" id="catG"></div>
+  <div class="more" id="catMore"><button class="btn ghost" type="button">Показать ещё</button></div>
+  <div class="cat-note rights"><span>© Современный музей спорта. Использование только со ссылкой на источник smsport.ru. Период, город и другие признаки указаны только там, где они есть в материале.</span><span>Производители под эгидой «Золотого Диалкона»: перечень уточняется. <a href="../about/principles.html">Принципы и методология</a></span></div>
+</div></section>
+<script src="../catalog/data.js"></script>
+<script>
+(()=>{
+const {esc,root:R}=SMSP,D=window.CATALOG||{items:[]},f=document.getElementById('catF'),$=id=>document.getElementById(id);
+const KEYS=['q','type','sport','period','city','person','org'],FIELD={sport:'s',period:'y',city:'c',person:'p',org:'o'};
+const norm=s=>s.toLowerCase().replace(/ё/g,'е');
+D.items.forEach(r=>r.h=norm([r.t,r.n,r.d,...r.s,...r.y,...r.c,...r.p,...r.o].join(' ')));
+const fill=(name,list)=>f.elements[name].insertAdjacentHTML('beforeend',list.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join(''));
+fill('type',[...new Set(D.items.map(r=>r.t))]);
+for(const [k,x] of Object.entries(FIELD))fill(k,[...new Set(D.items.flatMap(r=>r[x]))].sort((a,b)=>a.localeCompare(b,'ru')));
+const SETS=[['Хоккей','sport=Хоккей'],['Футбол','sport=Футбол'],['Лёгкая атлетика','sport=Лёгкая атлетика'],['Москва-1980','q=1980'],['Турниры','q=турнир'],['1950-е','period=1950-е'],['ЦСКА','org=ЦСКА'],['Производители','type=Производитель']];
+$('catSets').innerHTML=SETS.map(s=>`<button type="button" class="chip" data-s="${esc(s[1])}">${s[0]}</button>`).join('');
+let shown=60,list=[];
+const read=()=>Object.fromEntries(KEYS.map(k=>[k,f.elements[k].value.trim()]));
+function apply(q){const p=new URLSearchParams(q);KEYS.forEach(k=>f.elements[k].value=p.get(k)||'')}
+const card=r=>`<a class="card cat-c${r.i?' cat-img':''}" href="${R}${encodeURI(r.u)}">${r.i?`<span class="wm"><img src="${R}assets/site/t/${r.i}.webp" alt="${esc(r.n)}" loading="lazy"></span>`:''}<span class="meta">${r.t}</span><h3>${esc(r.n)}</h3><p>${esc([...new Set([r.d,...r.s,...r.c,...r.y])].filter(x=>x&&norm(x)!==norm(r.n)).join(' · '))}</p></a>`;
+function draw(){
+  const part=list.slice(0,shown);
+  $('catG').innerHTML=list.length?part.map(card).join(''):'<div class="empty">Ничего не найдено. Измените запрос или сбросьте фильтры.</div>';
+  $('catMore').hidden=shown>=list.length;
+  $('catN').textContent=`Найдено: ${list.length}`;
+}
+function run(){
+  const v=read(),words=norm(v.q).split(/\s+/).filter(Boolean);
+  list=D.items.filter(r=>(!v.type||r.t===v.type)&&Object.entries(FIELD).every(([k,x])=>!v[k]||r[x].includes(v[k]))&&words.every(w=>r.h.includes(w)));
+  list=[...list.filter(r=>r.i),...list.filter(r=>!r.i)];
+  shown=60;draw();
+  const p=new URLSearchParams();KEYS.forEach(k=>v[k]&&p.set(k,v[k]));
+  try{history.replaceState(null,'',location.pathname+(p.size?'?'+p:''))}catch(e){}
+  document.title=[v.type,v.sport,v.city,v.period,v.person,v.org].filter(Boolean).concat('Каталог').join(', ')+' — Современный музей спорта';
+  document.querySelectorAll('#catSets .chip').forEach(c=>c.classList.toggle('on',c.dataset.s===decodeURIComponent(p.toString().replace(/\+/g,' '))));
+}
+f.addEventListener('input',run);f.addEventListener('submit',e=>e.preventDefault());
+$('catSets').onclick=e=>{const b=e.target.closest('.chip');if(b){apply(b.classList.contains('on')?'':b.dataset.s);run()}};
+$('catReset').onclick=()=>{apply('');run()};
+$('catMore').onclick=()=>{shown+=60;draw()};
+apply(location.search);run();
+})();
+</script>
+
+</main>
+<footer></footer>
+<script src="../assets/cursor.js"></script>
+<script src="../assets/footer.js"></script>
+</body>
+</html>

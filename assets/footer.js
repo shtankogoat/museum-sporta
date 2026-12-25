@@ -32,10 +32,10 @@ footer.bf{display:block;margin:0;padding:56px clamp(18px,3vw,60px) 28px;backgrou
     <a class="brand" href="${root}index.html"><img src="${root}assets/logo.svg" alt="">Современный<br>музей спорта</a>
     <p>Учредитель — Объединение «Диалог-Конверсия».</p>
   </div>
-  ${column('Музей', [['Экспозиция', 'pages/expo/index.html'], ['Выставки', 'pages/vist/index.html'],
-    ['Мобильные выставки', 'pages/mobile-expo/index.html'], ['Турниры', 'pages/dcsport/sobutiatyrnirs/index.html']])}
-  ${column('О нас', [['О музее', 'pages/museum/index.html'], ['Диалог-Конверсия и спорт', 'pages/dcsport/index.html'],
-    ['История', 'history/index.html'], ['Отзывы', 'pages/expo/guestbook/index.html']])}
+  ${column('Музей', [['О СМС', 'about/index.html'], ['Каталог', 'catalog/index.html'], ['Выставки', 'exhibitions/index.html'],
+    ['Услуги', 'services/index.html'], ['Новости и афиша', 'news/index.html'], ['Посетить', 'visit/index.html']])}
+  ${column('Участие', [['Поддержать музей', 'support/index.html'], ['Партнёрам и меценатам', 'support/partners.html'],
+    ['Союз музеев спорта', 'union/index.html'], ['Подписка', 'subscribe/index.html'], ['Магазин', 'shop/index.html'], ['Личный кабинет', 'account/index.html']])}
   <div>
     <h4>Связаться</h4>
     <a class="big" href="tel:+79167985825">+7 (916) 798-58-25</a>
@@ -44,6 +44,16 @@ footer.bf{display:block;margin:0;padding:56px clamp(18px,3vw,60px) 28px;backgrou
     <a href="mailto:muzey@dialcon.ru">muzey@dialcon.ru</a>
   </div>
 </div>
-<div class="low"><span>© Современный музей спорта. Материалы музея — собственность музея.</span><a href="#" data-top>Наверх ↑</a></div>`;
+<div class="low"><span>© Современный музей спорта. Материал является объектом авторских прав и охраняется законодательством об интеллектуальной собственности. Воспроизведение, распространение и иное использование допускается только с письменного согласия правообладателя и со ссылкой на источник: smsport.ru</span><a href="#" data-top>Наверх ↑</a></div>`;
   foot.querySelector('[data-top]').onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); };
+})();
+
+/* Protection (requirements, appendix 1): no copying, no context menu, no image dragging. Form fields stay usable. */
+(() => {
+  const field = e => e.target.closest && e.target.closest('input,textarea,select,[contenteditable]');
+  const s = document.createElement('style');
+  s.textContent = 'body{-webkit-user-select:none;user-select:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none;-webkit-touch-callout:none}';
+  document.head.appendChild(s);
+  ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach(n =>
+    document.addEventListener(n, e => { if (!field(e)) e.preventDefault(); }));
 })();

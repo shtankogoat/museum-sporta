@@ -128,7 +128,7 @@ function toggleMenu(on) {
   lock();
   (on ? $('#menuX') : $('#burger')).focus({ preventScroll: true });
 }
-$$('#nav a').forEach(a => menu.appendChild(a.cloneNode(true)));
+$$('#nav > *').forEach(a => menu.appendChild(a.cloneNode(true)));
 $('#burger').onclick = () => toggleMenu(true);
 menu.onclick = e => { if (e.target.closest('a,#menuX')) toggleMenu(false); };
 

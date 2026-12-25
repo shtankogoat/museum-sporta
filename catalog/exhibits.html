@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Экспонаты — Современный музей спорта</title>
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site/site.css">
+<link rel="stylesheet" href="../assets/portal.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body class="inner portal" data-root="../">
+<header><div class="wrap">
+  <a class="logo" href="../index.html"><i></i><span>Современный<br>музей спорта</span></a>
+  <nav id="nav"><div class="dd"><a href="../about/index.html">О музее</a><div class="sub"><a href="../about/index.html">О СМС</a><a href="../pages/museum/index.html">Музей</a><a href="../history/index.html">История учредителя</a><a href="../pages/dcsport/index.html">Диалог-Конверсия и спорт</a><a href="../about/principles.html">Принципы и методология</a><a href="../about/ssr.html">Премия ССР</a><a href="../pages/expo/guestbook/index.html">Отзывы</a><a href="../about/contacts.html">Контакты</a></div></div><div class="dd"><a href="../catalog/index.html">Коллекции</a><div class="sub"><a href="../catalog/index.html">Каталог и поиск</a><a href="../pages/expo/index.html">Экспозиция</a><a class="on" href="../catalog/exhibits.html">Экспонаты</a><a href="../catalog/offer.html">Предложить материал</a></div></div><div class="dd"><a href="../exhibitions/index.html">Выставки</a><div class="sub"><a href="../exhibitions/index.html">Готовые выставки</a><a href="../pages/vist/index.html">Выставки музея</a><a href="../pages/mobile-expo/index.html">Мобильные выставки</a><a href="../portfolio/index.html">Портфолио проектов</a></div></div><div class="dd"><a href="../services/index.html">Услуги</a></div><div class="dd"><a href="../news/index.html">Медиа</a><div class="sub"><a href="../news/index.html">Новости</a><a href="../news/events.html">Афиша</a><a href="../news/articles.html">Статьи</a><a href="../subscribe/index.html">Подписка</a></div></div><div class="dd"><a href="../union/index.html">Союз музеев</a></div><div class="dd"><a href="../shop/index.html">Магазин</a></div><div class="dd"><a href="../visit/index.html">Посетить</a></div></nav>
+  <div class="hr"><a class="fav-btn" id="favBtn" aria-label="Моя витрина" href="../index.html#vitrine">★ <span>Моя витрина</span> <b id="favN">0</b></a>
+  <a class="sup" href="../support/index.html">Поддержать</a><a class="me" href="../account/index.html" aria-label="Личный кабинет"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu">☰</button></div>
+</div></header>
+<div class="menu" id="menu"><button class="x" id="menuX" aria-label="Закрыть меню">×</button><div class="dd"><a href="../about/index.html">О музее</a><div class="sub"><a href="../about/index.html">О СМС</a><a href="../pages/museum/index.html">Музей</a><a href="../history/index.html">История учредителя</a><a href="../pages/dcsport/index.html">Диалог-Конверсия и спорт</a><a href="../about/principles.html">Принципы и методология</a><a href="../about/ssr.html">Премия ССР</a><a href="../pages/expo/guestbook/index.html">Отзывы</a><a href="../about/contacts.html">Контакты</a></div></div><div class="dd"><a href="../catalog/index.html">Коллекции</a><div class="sub"><a href="../catalog/index.html">Каталог и поиск</a><a href="../pages/expo/index.html">Экспозиция</a><a href="../catalog/exhibits.html">Экспонаты</a><a href="../catalog/offer.html">Предложить материал</a></div></div><div class="dd"><a href="../exhibitions/index.html">Выставки</a><div class="sub"><a href="../exhibitions/index.html">Готовые выставки</a><a href="../pages/vist/index.html">Выставки музея</a><a href="../pages/mobile-expo/index.html">Мобильные выставки</a><a href="../portfolio/index.html">Портфолио проектов</a></div></div><div class="dd"><a href="../services/index.html">Услуги</a></div><div class="dd"><a href="../news/index.html">Медиа</a><div class="sub"><a href="../news/index.html">Новости</a><a href="../news/events.html">Афиша</a><a href="../news/articles.html">Статьи</a><a href="../subscribe/index.html">Подписка</a></div></div><div class="dd"><a href="../union/index.html">Союз музеев</a></div><div class="dd"><a href="../shop/index.html">Магазин</a></div><div class="dd"><a href="../visit/index.html">Посетить</a></div></div>
+<main id="top">
+<script src="../assets/portal.js"></script>
+
+<style>
+.exh-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
+.exh-f label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800;min-width:0}
+.exh-n{display:block;font-size:18px;margin:16px 0}
+.exh-g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.exh-g .card{padding:12px;gap:8px;cursor:pointer;font:inherit;color:inherit}
+.exh-g .wm{display:block}
+.exh-g img{display:block;height:230px;object-fit:contain;mix-blend-mode:multiply}
+.exh-g b{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.exh-g small{color:var(--mute);margin-top:auto}
+.exh-d{width:min(1100px,96vw);max-height:92vh;margin:auto;padding:0;border:1px solid var(--line);border-radius:24px;background:#fff;color:var(--ink);overflow:auto}
+.exh-d::backdrop{background:rgba(1,20,60,.6)}
+.exh-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:22px}
+.exh-v{display:flex;flex-direction:column;gap:10px;min-width:0}
+.exh-st{flex:1;min-height:420px;position:relative;display:flex}
+.exh-st img,.exh-st model-viewer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.exh-i{display:flex;flex-direction:column;gap:12px;min-width:0}
+.exh-i h2{font-size:24px;line-height:1.25;overflow-wrap:anywhere}
+.exh-i dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px}
+.exh-i dt{color:var(--mute)}
+.exh-i a{color:var(--gold);font-weight:800}
+.exh-i a.btn:not(.ghost){color:#fff}
+.exh-row{display:flex;flex-wrap:wrap;gap:8px}
+.exh-nav{margin-top:auto;justify-content:space-between}
+.exh-d .lockbox{padding:16px}
+@media(max-width:800px){.exh-f{grid-template-columns:minmax(0,1fr)}.exh-in{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px}.exh-st{min-height:300px}.exh-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.exh-g img{height:150px}}
+</style>
+<section class="phead"><div class="wrap"><div class="eyebrow">Коллекции</div><h1 class="h2">Экспонаты <em>музея</em></h1><p class="lead">Медали, знаки, талисманы и предметы из коллекций. Откройте карточку: источник, права, дата обновления, а у части экспонатов и 3D-модель.</p></div></section>
+<section><div class="wrap">
+  <form class="exh-f" id="exhF">
+    <label>Год<select name="year"><option value="">Все годы</option></select></label>
+    <label>Вид спорта<select name="sport"><option value="">Все виды</option></select></label>
+    <label>Коллекция<select name="col"><option value="">Все коллекции</option></select></label>
+    <button class="btn sm ghost" type="reset">Сбросить</button>
+  </form>
+  <b class="exh-n" id="exhN" aria-live="polite"></b>
+  <div class="exh-g" id="exhG"></div>
+  <div class="more" id="exhMore"><button class="btn ghost" type="button">Показать ещё</button></div>
+  <p class="rights" style="margin:18px 0">© Современный музей спорта. Изображения экспонатов являются объектом авторских прав, их воспроизведение, распространение или коммерческое использование без письменного разрешения правообладателя запрещено. Использование только со ссылкой на источник smsport.ru. <a href="../about/principles.html">Принципы и методология</a></p>
+  <div data-lock="расширенные атрибуции экспонатов: материалы, размеры, происхождение и архивные документы."><div class="lockbox"><div><b>Расширенные атрибуции открыты по вашей подписке.</b><br>Материалы, размеры, происхождение и архивные документы: уточняется.</div><a class="btn sm" href="../about/contacts.html">Запросить атрибуцию</a></div></div>
+</div></section>
+<dialog class="exh-d" id="exhD" aria-labelledby="exhT"></dialog>
+<script src="../catalog/data.js"></script>
+<script>
+(()=>{
+const {esc,root:R,toast,get,set}=SMSP,D=window.CATALOG||{ex:[]},$=id=>document.getElementById(id),f=$('exhF'),dlg=$('exhD');
+const KEYS=['year','sport','col'],FIELD={year:x=>x.y.map(String),sport:x=>x.s,col:x=>[x.col]};
+for(const k of KEYS)f.elements[k].insertAdjacentHTML('beforeend',[...new Set(D.ex.flatMap(FIELD[k]))].sort((a,b)=>a.localeCompare(b,'ru')).map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join(''));
+let list=[],shown=36,cur=0;
+function draw(){
+  $('exhG').innerHTML=list.length?list.slice(0,shown).map((x,i)=>`<button type="button" class="card" data-i="${i}"><span class="wm"><img src="${R}${x.th}" alt="" loading="lazy"></span><b>${esc(x.n)}</b><small>${esc([x.col,...x.y].join(' · '))}${x.m?' · 3D':''}</small></button>`).join(''):'<div class="empty">По этим фильтрам экспонатов нет. Сбросьте фильтры.</div>';
+  $('exhMore').hidden=shown>=list.length;$('exhN').textContent=`Экспонатов: ${list.length}`;
+}
+function url(item){
+  const p=new URLSearchParams();KEYS.forEach(k=>f.elements[k].value&&p.set(k,f.elements[k].value));if(item)p.set('item',item);
+  try{history.replaceState(null,'',location.pathname+(p.size?'?'+p:''))}catch(e){}
+}
+function run(){list=D.ex.filter(x=>KEYS.every(k=>!f.elements[k].value||FIELD[k](x).includes(f.elements[k].value)));shown=36;draw();url()}
+const inFav=x=>get('fav',[]).includes(x.f);
+const RIGHTS='© Современный музей спорта. Изображение экспоната является объектом авторских прав, его воспроизведение, распространение или коммерческое использование без письменного разрешения правообладателя запрещено. Использование только со ссылкой на источник smsport.ru';
+const rights3d=n=>`3D-модель: ${n}. Права: Современный музей спорта. Использование в коммерческих целях запрещено. При некоммерческом использовании обязательна ссылка на источник: smsport.ru. Цифровая 3D-реконструкция является объектом интеллектуальной собственности. Разрешено только ознакомительное использование на сайте. Любое копирование и применение вне сайта — с письменного согласия правообладателя.`;
+const photo=x=>`<img src="${R}${x.big}" alt="${esc(x.n)}">`;
+function show(i){
+  cur=(i+list.length)%list.length;const x=list[cur];
+  const row=(k,v)=>v.length?`<dt>${k}</dt><dd>${esc(v.join(', '))}</dd>`:'';
+  dlg.innerHTML=`<div class="exh-in"><div class="exh-v">${x.m?'<div class="exh-row"><button type="button" class="chip on" data-view="photo">Фото</button><button type="button" class="chip" data-view="3d">3D-модель</button></div>':''}<div class="exh-st wm">${photo(x)}</div><p class="rights" id="exhR">${RIGHTS}</p></div>
+  <div class="exh-i"><div class="exh-row" style="justify-content:space-between;align-items:center"><span class="meta">Экспонат ${cur+1} из ${list.length}</span><button type="button" class="btn sm ghost" data-close>Закрыть ×</button></div>
+  <h2 id="exhT">${esc(x.n)}</h2>
+  <dl>${row('Коллекция',[x.col])}${row('Вид спорта',x.s)}${row('Год',x.y)}${row('Персона',x.p)}${row('Организация',x.o)}<dt>Источник</dt><dd><a href="${R}${encodeURI(x.src)}">Страница раздела, smsport.ru</a></dd><dt>Права</dt><dd>Современный музей спорта</dd><dt>Обновлено</dt><dd>${D.updated}</dd></dl>
+  ${x.f?`<div class="exh-row"><button type="button" class="btn sm" data-fav>${inFav(x)?'★ В витрине':'☆ В мою витрину'}</button><a class="btn sm ghost" href="${R}index.html#vitrine">Открыть витрину</a></div>`:'<p class="rights">«Моя витрина» собирается из экспонатов залов главной страницы.</p>'}
+  <div class="exh-row exh-nav"><button type="button" class="btn sm ghost" data-step="-1">‹ Предыдущий</button><button type="button" class="btn sm ghost" data-step="1">Следующий ›</button></div></div></div>`;
+  if(!dlg.open){dlg.showModal();document.body.style.overflow='hidden';dlg.scrollTop=0}
+  url(x.id);
+}
+function view(kind){
+  const x=list[cur],st=dlg.querySelector('.exh-st'),r=$('exhR');
+  dlg.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===kind));
+  if(kind==='photo'){st.innerHTML=photo(x);st.classList.add('wm');r.textContent=RIGHTS;return}
+  if(!document.getElementById('exhMV')){const s=document.createElement('script');s.id='exhMV';s.type='module';s.integrity='sha384-sr9b4Ux0WhAUGclJ0ym0FSY2zSOMmNSn0bP/SA0e6bNCrpn/5W3QL8mm+LdlQMKw';s.crossOrigin='anonymous';s.referrerPolicy='no-referrer';s.src='https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';s.onerror=()=>toast('Для 3D-просмотра нужен интернет');document.head.append(s)}
+  st.innerHTML=`<model-viewer camera-controls disable-pan interaction-prompt="none" environment-image="neutral" touch-action="pan-y" alt="${esc(x.n)}" poster="${R}${x.big}"></model-viewer>`;
+  r.textContent=rights3d(x.n);
+  const put=()=>{const mv=st.querySelector('model-viewer'),src=(window.MODELS||{})[x.m];if(mv&&list[cur]===x&&src)mv.src=src};
+  if((window.MODELS||{})[x.m])put();else{const s=document.createElement('script');s.src=`${R}assets/models/${x.m}.js`;s.onload=put;document.head.append(s)}
+}
+dlg.addEventListener('click',e=>{
+  if(e.target===dlg||e.target.closest('[data-close]'))return dlg.close();
+  const v=e.target.closest('[data-view]'),st=e.target.closest('[data-step]'),fv=e.target.closest('[data-fav]');
+  if(v)view(v.dataset.view);
+  if(st){show(cur+ +st.dataset.step);dlg.querySelector(`[data-step="${st.dataset.step}"]`).focus()}
+  if(fv){
+    const x=list[cur],fav=get('fav',[]),next=inFav(x)?fav.filter(s=>s!==x.f):[...fav,x.f];
+    set('fav',next);const n=document.getElementById('favN');if(n)n.textContent=next.length;
+    fv.textContent=inFav(x)?'★ В витрине':'☆ В мою витрину';toast(inFav(x)?'Добавлено в «Мою витрину»':'Убрано из витрины');
+  }
+});
+dlg.addEventListener('keydown',e=>{if(e.target.tagName!=='MODEL-VIEWER'&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))show(cur+(e.key==='ArrowLeft'?-1:1))});
+dlg.addEventListener('close',()=>{document.body.style.overflow='';url()});
+$('exhG').onclick=e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)};
+$('exhMore').onclick=()=>{shown+=36;draw()};
+f.addEventListener('input',run);f.addEventListener('reset',()=>setTimeout(run));f.addEventListener('submit',e=>e.preventDefault());
+const p=new URLSearchParams(location.search);KEYS.forEach(k=>f.elements[k].value=p.get(k)||'');
+const item=p.get('item');run();
+const at=list.findIndex(x=>x.id===item);if(at>=0)show(at);
+})();
+</script>
+
+</main>
+<footer></footer>
+<script src="../assets/cursor.js"></script>
+<script src="../assets/footer.js"></script>
+</body>
+</html>

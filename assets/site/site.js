@@ -195,7 +195,9 @@
   document.addEventListener('toggle', e => { if (e.target.open) layout(); }, true);
   // links like sport/#popov open that block
   function openHash() {
-    const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    const t = id && document.getElementById(id);
     if (!t) return;
     if (t.tagName === 'DETAILS') t.open = true;
     t.classList.add('hit');
@@ -224,7 +226,11 @@
     else if (e.target.closest('[data-search]')) search();
   });
   document.addEventListener('keydown', e => {
-    if (!open) return;
+    if (!open) {
+      const m = document.getElementById('menu');
+      if (e.key === 'Escape' && m && m.classList.contains('on')) { m.classList.remove('on'); document.body.style.overflow = ''; }
+      return;
+    }
     if (e.key === 'Escape') close();
     if (open && open.show && e.key === 'ArrowLeft') open.show(-1);
     if (open && open.show && e.key === 'ArrowRight') open.show(1);
