@@ -1,3 +1,4 @@
+@import url("blocks.css");
 /* shared blocks for the portal pages; page-specific styles go in a <style> inside the fragment */
 body.portal section{padding:40px 0}
 body.portal .phead{padding:112px 0 24px}

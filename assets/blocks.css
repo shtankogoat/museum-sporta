@@ -1,0 +1,79 @@
+/* tutu.ru-like content blocks below the blue first screen, museum blue */
+html body main>section:not(.phead,.hero) :is(h2,h3) em{color:inherit}
+html body main>section:not(.phead,.hero) .head .eyebrow{display:none}
+html body main>section:not(.phead,.hero) .head .lead{font-size:15px;color:#5b6478;margin-top:0}
+.tt-sub{flex:1 0 100%;order:3;color:#5b6478;font-size:15px;margin-top:-10px}
+/* link in the eyebrow line: no underline, reacts on hover */
+html body main .eyebrow a{text-decoration:none;cursor:pointer}
+html body main .eyebrow a:hover{text-decoration:none;color:#fff}
+
+/* cards with a picture on top: picture almost to the edge, text below */
+html body main .card:not([class*=nw-],.form):has(>.wm:first-child,>img:first-child){padding:6px 6px 18px}
+html body main .card:not([class*=nw-],.form):has(>.wm:first-child,>img:first-child)>*:not(:first-child){margin-left:12px;margin-right:12px}
+html body main .card:has(>.wm:first-child,>img:first-child)>:is(.wm,img):first-child{border-radius:18px}
+html body main .card>.price{color:#131519;font-size:22px}
+
+/* saturated feature block with white cards (portal pages) */
+html body main>section.tt-blue>.wrap{background:#0259e4;border-radius:32px;max-width:1196px;width:calc(100% - clamp(28px,4vw,44px));padding:26px clamp(14px,2vw,26px);color:#fff}
+html body main>section.tt-blue>.wrap>:is(h2,h3),html body main>section.tt-blue>.wrap>:is(p,.rights),html body main>section.tt-blue .sv-h,html body main>section.tt-blue .sv-h *,html body main>section.tt-blue .xp-h{color:#fff}
+html body main>section.tt-blue :is(.card,.empty){background:#fff;color:#131519}
+html body main>section.tt-blue>.wrap>.chips .chip:not(.on){background:#fff}
+html body main>section.tt-blue>.wrap>.chips .chip.on{background:#0248b9;box-shadow:inset 0 0 0 2px #fff}
+html body main>section.tt-blue a.card:hover{border-color:#9cc0ff;box-shadow:0 14px 30px rgba(0,20,70,.3)}
+
+/* home: feature block = title column, dotted edge, tabs and a row of white cards */
+html body main>#services>.wrap.tt-feat{display:grid;grid-template-columns:260px minmax(0,1fr);background:#0259e4;padding:0;color:#fff}
+.tt-side{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:30px 28px;position:relative}
+.tt-side::after{content:"";position:absolute;right:-7px;top:6px;bottom:6px;border-right:14px dotted #fff}
+html body .tt-side .h2{color:#fff;margin:0}
+.tt-side p{color:#e3edff;font-size:15px}
+html body .tt-side .btn{margin-top:auto;background:rgba(255,255,255,.18);color:#fff}
+html body .tt-side .btn:hover{background:#fff;color:#0259e4}
+.tt-main{min-width:0;padding:24px 22px 22px 30px;display:flex;flex-direction:column;gap:16px}
+.tt-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tt-bar button{border:2px solid transparent;border-radius:14px;background:#fff;color:#131519;font:700 14px Manrope,system-ui,sans-serif;padding:8px 16px;cursor:pointer}
+.tt-bar button:hover{color:#0259e4}
+.tt-bar button.on{border-color:#0b1f4d}
+.tt-bar .tt-ar{margin-left:auto;display:flex;gap:8px}
+.tt-bar .tt-ar button{width:40px;height:40px;padding:0;border-radius:50%;font-size:22px;line-height:1}
+.tt-bar .tt-ar button:disabled{opacity:.4;cursor:default;color:#131519}
+.tt-row{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/3);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.tt-row::-webkit-scrollbar{display:none}
+html body main .tt-row .hc{background:#fff;color:#131519;scroll-snap-align:start;min-width:0}
+html body main .tt-row .hc:hover{transform:none;box-shadow:none;border-color:#0b1f4d}
+.tt-row .hc[hidden]{display:none}
+
+/* small benefit cards with a picture */
+#join .hg.tt-ben{grid-template-columns:repeat(2,minmax(0,1fr))}
+#join .tt-ben .hc{display:grid;grid-template-columns:minmax(0,1fr) 150px;grid-template-rows:auto 1fr auto;column-gap:16px;padding:8px 8px 8px 20px}
+#join .tt-ben .hc>:is(h3,p,.go){grid-column:1}
+#join .tt-ben .hc h3{margin-top:12px}
+#join .tt-ben .hc .go{margin-bottom:12px;align-self:end}
+#join .tt-ben .hc img{grid-column:2;grid-row:1/4;width:150px;height:100%;min-height:150px;border-radius:16px}
+
+/* big card + side list with chevrons */
+.tt-two{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px}
+html body .tt-two .hist{padding:34px 30px;gap:24px;border:0;border-radius:22px}
+.tt-two .hist .yr{font-size:clamp(40px,5vw,68px)}
+.tt-two .hist h2{font-size:clamp(22px,2.2vw,30px)}
+.tt-two .hist .pics i{min-height:120px}
+.tt-list{display:flex;flex-direction:column;background:#eef3fd;border-radius:22px;padding:22px 22px 8px}
+.tt-list h3{font-size:22px;margin-bottom:6px}
+.tt-list a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-top:1px solid #d5e2fa;text-decoration:none;font-weight:700;font-size:15px;cursor:pointer}
+.tt-list a::after{content:"›";font-size:24px;color:#0259e4}
+.tt-list a:hover{color:#0259e4}
+
+/* old-content pages: picture tiles and chevron lists */
+html body .tc .ph{margin:6px 6px 0;border-radius:18px}
+html body .links .lk>span{font-size:0}
+html body .links .lk>span::after{content:"›";font-size:26px;line-height:1}
+
+@media(max-width:900px){
+html body main>#services>.wrap.tt-feat{grid-template-columns:minmax(0,1fr)}
+.tt-side{padding:22px 18px 18px}
+.tt-side::after{left:10px;right:10px;top:auto;bottom:-7px;border-right:0;border-bottom:14px dotted #fff}
+.tt-main{padding:24px 14px 16px}
+.tt-row{grid-auto-columns:82%}
+.tt-two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){#join .hg.tt-ben{grid-template-columns:minmax(0,1fr)}#join .tt-ben .hc{grid-template-columns:minmax(0,1fr) 104px;padding-left:16px;column-gap:10px}#join .tt-ben .hc img{width:104px}}

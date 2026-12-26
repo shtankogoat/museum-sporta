@@ -1,3 +1,4 @@
+@import url("../blocks.css");
 
 :root{--bg:#f9fbff;--bg2:#dfebff;--ink:#131519;--mute:#555b64;--gold:#0259e4;--gold2:#0248b9;--line:rgba(2,72,185,.24)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -119,10 +120,9 @@ h1{font-size:clamp(54px,7.6vw,112px);font-weight:900;margin:20px 0 24px;line-hei
 .chip:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
 .chip.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 .wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.tile{aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;transition:.25s;min-width:0;min-height:0;animation:pop .4s both}
+.tile{aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;transition:.25s;min-width:0;min-height:0}
 .tile img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .tile:hover{border-color:var(--gold);box-shadow:0 14px 28px rgba(1,58,148,.18);z-index:1}
-@keyframes pop{from{opacity:0;transform:scale(.92)}}
 .more{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
 @media(max-width:900px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{padding:8px}}

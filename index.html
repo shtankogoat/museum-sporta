@@ -130,10 +130,9 @@ h1{font-size:clamp(54px,7.6vw,112px);font-weight:900;margin:20px 0 24px;line-hei
 .chip:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
 .chip.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 .wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.tile{aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;transition:.25s;min-width:0;min-height:0;animation:pop .4s both}
+.tile{aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;transition:.25s;min-width:0;min-height:0}
 .tile img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .tile:hover{border-color:var(--gold);box-shadow:0 14px 28px rgba(1,58,148,.18);z-index:1}
-@keyframes pop{from{opacity:0;transform:scale(.92)}}
 .more{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
 @media(max-width:900px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{padding:8px}}
@@ -274,6 +273,10 @@ nav{gap:clamp(12px,1.4vw,26px);white-space:nowrap}
 /* real 3D models in the first screen */
 .coin::part(default-progress-bar){display:none}
 .coin{width:360px;height:370px;--poster-color:transparent;background:transparent}
+html body .medal .stage{--b:76px}
+html body .medal .stage .orbit button{width:var(--b);height:var(--b);top:calc(16px + var(--r) * (100% - 16px - var(--b)) / 3)}
+html body .medal .stage .coin{flex:none;width:min(260px,100% - 2 * var(--b) - 52px)}
+@media(max-width:900px){html body .medal .stage{--b:52px}}
 @media(max-width:900px){.coin{width:220px;height:220px}}
 
 /* my showcase */
@@ -335,6 +338,7 @@ nav .sub a:hover{background:#eef4ff}
 .hc h3{font-size:20px;line-height:1.25}.hc p{font-size:15px;color:var(--mute)}.hc .go{margin-top:auto}
 @media(max-width:1000px){.hg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.hg{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="assets/blocks.css">
 <link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
@@ -435,11 +439,15 @@ nav .sub a:hover{background:#eef4ff}
 </div></section>
 
 <!--portal-->
-<section id="news"><div class="wrap"><div class="hh"><h2 class="h2">Новости <em>музея</em></h2><a class="btn ghost" href="news/index.html">Все новости и афиша →</a></div><div class="hg"><a class="hc" href="news/era-studencheskogo-sporta.html"><img src="news/img/stud-1.webp" alt="" loading="lazy"><small>1 октября 2026</small><h3>В Университете «Синергия» открылась выставка «Эра студенческого спорта»</h3></a><a class="hc" href="news/yunyj-aktivist-sporta.html"><img src="news/img/aktivist-1.webp" alt="" loading="lazy"><small>22 июля 2026</small><h3>В Госдуме обсудили идею возрождения исторического спортивного звания</h3></a><a class="hc" href="news/novye-eksponaty.html"><img src="news/img/dar-1.webp" alt="" loading="lazy"><small>2026 год</small><h3>Пополнение коллекции Современного музея спорта новыми экспонатами</h3></a><a class="hc" href="news/plenum-dinamo.html"><img src="news/img/dinamo-1.webp" alt="" loading="lazy"><small>23 апреля 2026</small><h3>Выставка Современного музея спорта на II Пленуме ЦС Общества «Динамо»</h3></a></div></div></section>
-<section id="services"><div class="wrap"><div class="hh"><h2 class="h2">Что мы <em>делаем</em></h2></div><div class="hg"><a class="hc" href="services/index.html"><h3>Услуги</h3><p>Выставки под ключ и в аренду, личные коллекции, концепция и дизайн музея, реплики экспонатов.</p><span class="go">Открыть →</span></a><a class="hc" href="exhibitions/index.html"><h3>Готовые выставки</h3><p>Передвижные и временные экспозиции для школ, компаний и регионов.</p><span class="go">Открыть →</span></a><a class="hc" href="catalog/index.html"><h3>Каталог коллекций</h3><p>Поиск по видам спорта, периодам, персонам, наградам и организациям.</p><span class="go">Открыть →</span></a><a class="hc" href="shop/index.html"><h3>Магазин</h3><p>Сувениры и продукция музея с доставкой.</p><span class="go">Открыть →</span></a></div></div></section>
-<section id="join"><div class="wrap"><div class="hh"><h2 class="h2">Участвуйте <em>вместе с нами</em></h2></div><div class="hg"><a class="hc" href="support/index.html"><h3>Поддержать музей</h3><p>Разовое или регулярное пожертвование, патронаж экспоната.</p><span class="go">Открыть →</span></a><a class="hc" href="support/partners.html"><h3>Партнёрам и меценатам</h3><p>Спонсорские пакеты и совместные выставки.</p><span class="go">Открыть →</span></a><a class="hc" href="union/index.html"><h3>Союз музеев спорта</h3><p>Реестр и карта музеев, заявки на вступление.</p><span class="go">Открыть →</span></a><a class="hc" href="subscribe/index.html"><h3>Подписка</h3><p>Расширенные материалы, изображения и скидки на услуги.</p><span class="go">Открыть →</span></a></div></div></section>
+<section id="news"><div class="wrap"><div class="hh"><h2 class="h2">Новости <em>музея</em></h2><a class="btn ghost" href="news/index.html">Все новости и афиша →</a><p class="tt-sub">Выставки, события и пополнения коллекции</p></div><div class="hg"><a class="hc" href="news/era-studencheskogo-sporta.html"><img src="news/img/stud-1.webp" alt="" loading="lazy"><small>1 октября 2026</small><h3>В Университете «Синергия» открылась выставка «Эра студенческого спорта»</h3></a><a class="hc" href="news/yunyj-aktivist-sporta.html"><img src="news/img/aktivist-1.webp" alt="" loading="lazy"><small>22 июля 2026</small><h3>В Госдуме обсудили идею возрождения исторического спортивного звания</h3></a><a class="hc" href="news/novye-eksponaty.html"><img src="news/img/dar-1.webp" alt="" loading="lazy"><small>2026 год</small><h3>Пополнение коллекции Современного музея спорта новыми экспонатами</h3></a><a class="hc" href="news/plenum-dinamo.html"><img src="news/img/dinamo-1.webp" alt="" loading="lazy"><small>23 апреля 2026</small><h3>Выставка Современного музея спорта на II Пленуме ЦС Общества «Динамо»</h3></a></div></div></section>
+<section id="services"><div class="wrap tt-feat"><div class="tt-side"><h2 class="h2">Что мы делаем</h2><p>Выставки, коллекции и услуги музея</p><a class="btn" href="services/index.html">Все услуги ›</a></div><div class="tt-main"><div class="tt-bar"><button type="button" class="on" data-t="">Все</button><button type="button" data-t="ex">Выставки</button><button type="button" data-t="col">Коллекции</button><span class="tt-ar"><button type="button" data-d="-1" aria-label="Назад">‹</button><button type="button" data-d="1" aria-label="Вперёд">›</button></span></div><div class="tt-row"><a class="hc" data-k="ex" href="services/index.html"><h3>Услуги</h3><p>Выставки под ключ и в аренду, личные коллекции, концепция и дизайн музея, реплики экспонатов.</p><span class="go">Открыть →</span></a><a class="hc" data-k="ex" href="exhibitions/index.html"><h3>Готовые выставки</h3><p>Передвижные и временные экспозиции для школ, компаний и регионов.</p><span class="go">Открыть →</span></a><a class="hc" data-k="ex" href="portfolio/index.html"><h3>Портфолио проектов</h3><p>Выставочные проекты музея.</p><span class="go">Открыть →</span></a><a class="hc" data-k="col" href="catalog/index.html"><h3>Каталог коллекций</h3><p>Поиск по видам спорта, периодам, персонам, наградам и организациям.</p><span class="go">Открыть →</span></a><a class="hc" data-k="col" href="shop/index.html"><h3>Магазин</h3><p>Сувениры и продукция музея с доставкой.</p><span class="go">Открыть →</span></a><a class="hc" data-k="col" href="catalog/offer.html"><h3>Предложить материал</h3><p>Передать экспонат или материал в коллекцию.</p><span class="go">Открыть →</span></a></div></div></div><script>(function(){var s=document.getElementById('services'),r=s.querySelector('.tt-row'),t=s.querySelectorAll('[data-t]'),a=s.querySelectorAll('[data-d]');
+function u(){a[0].disabled=r.scrollLeft<4;a[1].disabled=r.scrollLeft+r.clientWidth>r.scrollWidth-4}
+t.forEach(function(b){b.onclick=function(){t.forEach(function(x){x.classList.toggle('on',x===b)});r.querySelectorAll('.hc').forEach(function(c){c.hidden=!!b.dataset.t&&c.dataset.k!==b.dataset.t});r.scrollLeft=0;u()}});
+a.forEach(function(b){b.onclick=function(){var c=r.querySelector('.hc:not([hidden])');r.scrollBy({left:b.dataset.d*(c.offsetWidth+14)})}});
+r.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})()</script></section>
+<section id="join"><div class="wrap"><div class="hh"><h2 class="h2">Участвуйте <em>вместе с нами</em></h2><p class="tt-sub">Поддержка, партнёрство, союз музеев и подписка</p></div><div class="hg tt-ben"><a class="hc" href="support/index.html"><h3>Поддержать музей</h3><p>Разовое или регулярное пожертвование, патронаж экспоната.</p><span class="go">Открыть →</span><img src="news/img/dar-1.webp" alt="" loading="lazy"></a><a class="hc" href="support/partners.html"><h3>Партнёрам и меценатам</h3><p>Спонсорские пакеты и совместные выставки.</p><span class="go">Открыть →</span><img src="news/img/dinamo-1.webp" alt="" loading="lazy"></a><a class="hc" href="union/index.html"><h3>Союз музеев спорта</h3><p>Реестр и карта музеев, заявки на вступление.</p><span class="go">Открыть →</span><img src="news/img/agrad-1.webp" alt="" loading="lazy"></a><a class="hc" href="subscribe/index.html"><h3>Подписка</h3><p>Расширенные материалы, изображения и скидки на услуги.</p><span class="go">Открыть →</span><img src="news/img/stud-3.webp" alt="" loading="lazy"></a></div></div></section>
 <!--/portal-->
-<section id="history"><div class="wrap">
+<section id="history"><div class="wrap"><div class="tt-two">
   <a class="hist" href="history/index.html">
     <div><div class="eyebrow">История учредителя</div>
     <div class="yr">1992–2012</div>
@@ -448,6 +456,7 @@ nav .sub a:hover{background:#eef4ff}
     <span class="btn">Открыть историю →</span></div>
     <div class="pics" id="histPics" aria-hidden="true"></div>
   </a>
+  <nav class="tt-list" aria-label="О музее"><h3>О музее</h3><a href="about/index.html">О СМС</a><a href="about/principles.html">Принципы и методология</a><a href="about/ssr.html">Премия ССР</a><a href="pages/museum/index.html">Материалы о музее</a><a href="about/contacts.html">Контакты</a></nav></div>
 </div></section>
 
 <section class="visit" id="visit"><div class="wrap">
@@ -617,9 +626,10 @@ coinSet(0);
 coin.addEventListener('dblclick',release);
 if(!calm)(function sway(now){if(!held&&coin.loaded)coin.cameraOrbit=`${Math.sin(now/1100)*32}deg 90deg auto`;requestAnimationFrame(sway)})(0);
 /* orbit badges */
-const POS=[[2,6],[40,0],[80,8],[0,37],[84,37],[5,64],[79,63],[61,69]];
+/* two side columns, 4 rows: [side,row] - never reaches the central medal */
+const POS=[['left',0],['left',1],['right',0],['left',2],['right',1],['left',3],['right',2],['right',3]];
 const ORB=[['o1','zn',1],['o2','zn',13],['o3','zn',5],['o4','sb',0],['o5','sb',11],['o6','zn',22],['o7','zn',11],['o8','med',27]];
-$('#orbit').innerHTML=ORB.map((o,i)=>{const x=get(o[1])[o[2]];return x?`<button data-model="${o[0]}" data-text="${x.c.replace(/"/g,'&quot;')}" style="left:${POS[i][0]}%;top:${POS[i][1]}%;animation-delay:-${i*.9}s" aria-label="${x.c}"><img src="${path('cut-'+o[0])}.webp" alt=""></button>`:''}).join('');
+$('#orbit').innerHTML=ORB.map((o,i)=>{const x=get(o[1])[o[2]];return x?`<button data-model="${o[0]}" data-text="${x.c.replace(/"/g,'&quot;')}" style="${POS[i][0]}:${POS[i][1]%2*14+4}px;--r:${POS[i][1]};animation-delay:-${i*.9}s" aria-label="${x.c}"><img src="${path('cut-'+o[0])}.webp" alt=""></button>`:''}).join('');
 
 $('#orbit').onclick=e=>{const b=e.target.closest('[data-model]');if(!b)return;show3d(b.dataset.model,'cut-'+b.dataset.model,b.dataset.text);$$('#picks button').forEach(x=>x.classList.remove('on'))};
 

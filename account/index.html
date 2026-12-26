@@ -43,13 +43,16 @@ body.portal .chips{margin-bottom:14px}
   .acc-pane .tbl td{border:0;padding:4px 0}
   .acc-pane .tbl td[data-l]:not([data-l=""])::before{content:attr(data-l) ": ";font-weight:800}
 }
+.acc-who{display:flex;gap:18px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.acc-ava{flex:none;width:84px;height:84px;border-radius:50%;object-fit:cover;background:#0259e4;color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.acc-pane>.acc-bar+*{margin-top:18px!important}
+@media(max-width:560px){.acc-who{flex-direction:column;align-items:flex-start}}
 </style>
 
-<section class="phead"><div class="wrap"><div class="eyebrow">Личный кабинет</div><h1 class="h2">Заявки, подписка и <em>профиль</em></h1>
-<p class="lead">Демонстрационный кабинет: вход без пароля, данные хранятся только в вашем браузере. Переключайте роли, чтобы увидеть возможности каждой.</p></div></section>
+<section class="phead slim"><div class="wrap"><div class="eyebrow">Личный кабинет</div><h1 class="h2">Заявки, подписка и <em>профиль</em></h1>
+<p class="lead">Демонстрационный кабинет: данные хранятся только в вашем браузере. Роль пользователю назначает администратор.</p></div></section>
 
 <section><div class="wrap">
-  <div class="chips" id="accRoles" aria-label="Роль (демо)"></div>
   <div class="lockbox acc-role" id="accRole"></div>
   <div class="chips" id="accTabs"></div>
   <div class="acc-pane" id="accPane"></div>
@@ -62,34 +65,43 @@ body.portal .chips{margin-bottom:14px}
   const STATUS = ['Принята','В работе','Ожидает ответа','Выполнена','Отклонена'];
   /* role: [name, can, tabs] */
   const ROLES = {
-    guest: ['Гость', 'Смотрит открытые материалы, отправляет заявки и оформляет заказы без регистрации, проверяет их статус.', ['login','requests']],
+    guest: ['Гость', 'Смотрит открытые материалы, отправляет заявки и оформляет заказы без регистрации, проверяет их статус.', ['requests']],
     user: ['Пользователь', 'Всё, что гость, а также профиль, история заявок и заказов, избранное, платежи.', ['profile','requests','pay','fav']],
     sub: ['Подписчик', 'Всё, что пользователь, а также расширенные материалы, изображения в высоком разрешении, инструменты исследователя и специальные условия.', ['profile','requests','pay','fav']],
     editor: ['Доверенный редактор', 'Добавляет и редактирует материалы, проверяет предложенное пользователями, обрабатывает заявки. Выгрузка настраивается отдельно.', ['moder','profile','requests','fav']],
     org: ['Представитель организации', 'Ведёт публичный профиль организации и размещает события, получает доступ к базе Союза музеев спорта.', ['org','profile','requests','pay','fav']],
-    admin: ['Администратор', 'Управляет материалами, ролями и правами, обрабатывает все заявки и выгружает их.', ['cms','profile']]
+    admin: ['Администратор', 'Управляет материалами, ролями и правами, обрабатывает все заявки и выгружает их.', ['cms','users','profile']]
   };
-  const TABS = {login:'Вход', profile:'Профиль', requests:'Мои заявки', pay:'Подписка и платежи', fav:'Избранное', org:'Организация и события', moder:'Модерация', cms:'Управление заявками'};
+  const TABS = {users:'Пользователи', profile:'Профиль', requests:'Мои заявки', pay:'Подписка и платежи', fav:'Избранное', org:'Организация и события', moder:'Модерация', cms:'Управление заявками'};
   let tab, filter = '';
-  const role = () => { const r = SMSP.get('role', null); return ROLES[r] ? r : SMSP.get('user', null) ? (SMSP.subscribed() ? 'sub' : 'user') : 'guest'; };
+  const accounts = () => SMSP.get('accounts', []);
+  const uid = a => a.email || a.phone;
+  const role = () => { const u = SMSP.get('user', null); if (!u) return 'guest'; const r = accounts().find(a => uid(a) === uid(u))?.role || u.role; return r && r !== 'user' && ROLES[r] ? r : SMSP.subscribed() ? 'sub' : 'user'; };
   const reqs = () => SMSP.get('requests', []);
   const info = d => Object.entries(d || {}).filter(([,v]) => v !== '').map(([k,v]) => `${k}: ${v}`);
   const empty = t => `<div class="empty">${t}</div>`;
   const table = (head, rows) => `<div class="scroll"><table class="tbl"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
   const statusSel = r => `<select data-status="${E(r.id)}" aria-label="Статус ${E(r.id)}">${STATUS.map(s => `<option${s === r.status ? ' selected' : ''}>${s}</option>`).join('')}</select>`;
-  const loginForm = () => { const u = SMSP.get('user', null); return `<form class="form" data-f="login">
-    <label>Имя<input name="name" required autocomplete="name" value="${E(u?.name || '')}"></label>
-    <label>Эл. почта<input name="email" type="email" required autocomplete="email" value="${E(u?.email || '')}"></label>
-    <div class="wide rights">Демонстрационный вход: пароль не нужен. Регистрация не обязательна для заявок и покупок.</div>
-    <button class="btn" type="submit">${u ? 'Сохранить' : 'Войти (демо)'}</button></form>`; };
+  const me = () => SMSP.get('user', null);
+  const avatar = u => u.photo ? `<img class="acc-ava" src="${E(u.photo)}" alt="Фото профиля">` : `<span class="acc-ava">${E(u.name.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase())}</span>`;
+  const profileForm = () => { const u = me(); return `<form class="form" data-f="login">
+    <label>Имя<input name="name" required maxlength="80" autocomplete="name" value="${E(u.name)}"></label>
+    <label>Эл. почта<input name="email" type="email" autocomplete="email" value="${E(u.email || '')}"></label>
+    <label>Телефон<input name="phone" type="tel" autocomplete="tel" value="${E(u.phone || '')}"></label>
+    <label>Город<input name="city" autocomplete="address-level2" value="${E(u.city || '')}"></label>
+    <label class="wide">О себе<textarea name="about" rows="3" maxlength="500">${E(u.about || '')}</textarea></label>
+    <label class="wide">Фото профиля<input name="pic" type="file" accept="image/*"></label>
+    <button class="btn" type="submit">Сохранить</button></form>`; };
   const work = (list, exp) => `<div class="acc-bar"><select id="accFilter" aria-label="Фильтр по статусу"><option value="">Все статусы</option>${STATUS.map(s => `<option${s === filter ? ' selected' : ''}>${s}</option>`).join('')}</select>
       <div class="acc-bar"><button class="btn sm ghost" type="button" data-a="seed">Добавить примеры заявок</button>${exp ? '<button class="btn sm" type="button" data-a="csv">Экспорт CSV</button>' : ''}</div></div>`
     + (list.length ? table(['Номер и дата','Тема','Данные','Статус'], list.map(r => [`<b>${E(r.id)}</b><br>${E(r.date)}`, E(r.title), info(r.data).map(E).join('<br>') || '—', statusSel(r)]))
       : empty(filter ? 'Заявок с таким статусом нет.' : 'Входящих заявок пока нет. Отправьте любую форму на сайте или добавьте примеры.'));
 
   const PANE = {
-    login: () => `<h2 class="acc-h">Вход</h2>${loginForm()}`,
-    profile: () => `<h2 class="acc-h">Профиль</h2>${loginForm()}` + (SMSP.get('user', null) ? '<button class="btn sm ghost" type="button" data-a="logout">Выйти</button>' : ''),
+    users: () => { const list = accounts(), names = {user: 'Пользователь', sub: 'Подписчик', editor: 'Доверенный редактор', org: 'Представитель организации', admin: 'Администратор'}; return `<h2 class="acc-h">Пользователи и роли</h2>` + (list.length
+      ? table(['Имя', 'Почта или телефон', 'Роль'], list.map(a => [E(a.name), E(uid(a)), `<select data-user="${E(uid(a))}" aria-label="Роль ${E(a.name)}">${Object.entries(names).map(([k, v]) => `<option value="${k}"${k === (a.role || 'user') ? ' selected' : ''}>${v}</option>`).join('')}</select>`]))
+      : empty('Зарегистрированных пользователей пока нет.')); },
+    profile: () => `<h2 class="acc-h">Профиль</h2>${profileForm()}`,
     requests: () => `<h2 class="acc-h">Обращения, заявки и заказы</h2>` + (reqs().length
       ? table(['Номер','Дата','Тема','Статус'], reqs().map(r => [`<b>${E(r.id)}</b>`, E(r.date), E(r.title) + (r.data?.['Состав'] ? '<br>' + E(r.data['Состав']) : ''), E(r.status)]))
       : empty(`Заявок пока нет. <a href="${R}services/index.html">Перейти к услугам</a> или <a href="${R}shop/index.html">в магазин</a>.`)),
@@ -110,10 +122,11 @@ body.portal .chips{margin-bottom:14px}
   };
 
   function paint() {
-    const r = role(), [name, can, tabs] = ROLES[r], u = SMSP.get('user', null);
+    const r = role(), [name, can, tabs] = ROLES[r], who = me();
     if (!tabs.includes(tab)) tab = tabs[0];
-    $('accRoles').innerHTML = Object.entries(ROLES).map(([k, v]) => `<button type="button" class="chip${k === r ? ' on' : ''}" data-role="${k}">${v[0]}</button>`).join('');
-    $('accRole').innerHTML = `<div><b>Роль: ${name}</b>${u && r !== 'guest' ? ' · ' + E(u.name) : ''}<br>${can}</div>`;
+    $('accRole').innerHTML = !who ? `<div><b>Вы вошли как гость</b><br>${can}</div><div class="acc-bar"><a class="btn sm" href="${R}account/login.html">Войти</a><a class="btn sm ghost" href="${R}account/register.html">Зарегистрироваться</a></div>`
+      : `<div class="acc-who">${avatar(who)}<div><b>${E(who.name)}</b><br>${E(uid(who))}${who.city ? ' · ' + E(who.city) : ''}<br><span class="meta">${name}</span><br>${can}</div></div>
+         <div class="acc-bar"><button class="btn sm" type="button" data-tab="profile">Изменить профиль</button><button class="btn sm ghost" type="button" data-a="logout">Выйти</button></div>`;
     $('accTabs').innerHTML = tabs.map(k => `<button type="button" class="chip${k === tab ? ' on' : ''}" data-tab="${k}">${TABS[k]}</button>`).join('');
     $('accPane').innerHTML = PANE[tab]();
   }
@@ -128,21 +141,22 @@ body.portal .chips{margin-bottom:14px}
     a.download = 'zayavki-sms.csv'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
-  $('accPane').parentElement.addEventListener('click', e => {
+  $('accPane').parentElement.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     const d = b.dataset;
-    if (d.role) { SMSP.set('role', d.role); tab = null; filter = ''; }
-    else if (d.tab) { tab = d.tab; filter = ''; }
+    if (d.tab) { tab = d.tab; filter = ''; }
     else if (d.a === 'csv') return csv();
     else if (d.a === 'seed') SMSP.set('requests', [
       ['Бриф: выставка (пример)', 'Принята'], ['Запрос экскурсии (пример)', 'В работе'], ['Предложение материала в коллекцию (пример)', 'Ожидает ответа']
     ].map(([title, status], i) => ({id: 'СМС-' + String(Date.now() + i).slice(-6), title, status, date: today(), data: {'Имя': 'Иван Примеров', 'email': 'primer@example.ru'}})).concat(reqs()));
-    else if (d.a === 'logout') { SMSP.set('user', null); SMSP.set('role', null); tab = null; }
-    else if (d.del && confirm('Вы уверены? Событие будет удалено.')) SMSP.set('events', SMSP.get('events', []).filter((_, i) => i !== +d.del));
+    else if (d.a === 'logout') { SMSP.set('user', null); tab = null; document.querySelector('header .me')?.classList.add('guest'); }
+    else if (d.del && await smsConfirm('Вы уверены? Событие будет удалено.')) SMSP.set('events', SMSP.get('events', []).filter((_, i) => i !== +d.del));
     else return;
     paint();
   });
   $('accPane').addEventListener('change', e => {
+    const who = e.target.dataset.user;
+    if (who) { SMSP.set('accounts', accounts().map(a => uid(a) === who ? {...a, role: e.target.value} : a)); SMSP.toast('Роль назначена'); return paint(); }
     if (e.target.id === 'accFilter') { filter = e.target.value; paint(); }
     const id = e.target.dataset.status;
     if (id) { SMSP.set('requests', reqs().map(r => r.id === id ? {...r, status: e.target.value} : r)); paint(); SMSP.toast(`Статус ${id}: ${e.target.value}`); }
@@ -150,7 +164,17 @@ body.portal .chips{margin-bottom:14px}
   $('accPane').addEventListener('submit', e => {
     e.preventDefault();
     const kind = e.target.dataset.f, f = Object.fromEntries(new FormData(e.target));
-    if (kind === 'login') { SMSP.set('user', f); if (tab === 'login') { SMSP.set('role', null); tab = null; } SMSP.toast('Сохранено (демо)'); }
+    if (kind === 'login') {
+      const pic = e.target.elements.pic.files[0]; delete f.pic;
+      if (!f.email && !f.phone) return SMSP.toast('Укажите почту или телефон');
+      const save = photo => { const old = me(), u = {...old, ...f, photo}; SMSP.set('user', u); SMSP.set('accounts', accounts().map(a => uid(a) === uid(old) ? {...a, ...u, role: a.role} : a)); SMSP.toast('Сохранено (демо)'); paint(); };
+      if (!pic) return save(me().photo);
+      const img = new Image();
+      img.onload = () => { const c = document.createElement('canvas'), m = Math.min(img.width, img.height); c.width = c.height = 192; c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 192, 192); URL.revokeObjectURL(img.src); save(c.toDataURL('image/jpeg', .85)); };
+      img.onerror = () => SMSP.toast('Это не изображение');
+      img.src = URL.createObjectURL(pic);
+      return;
+    }
     if (kind === 'org') { SMSP.set('org', f); SMSP.toast('Профиль сохранён (демо)'); }
     if (kind === 'event') { SMSP.set('events', [...SMSP.get('events', []), f]); SMSP.toast('Событие отправлено на модерацию (демо)'); }
     paint();

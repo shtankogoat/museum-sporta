@@ -125,7 +125,7 @@ body.portal .chips{margin-bottom:18px}
       : '<div class="empty">Корзина пуста. Добавьте товар из каталога выше.</div>';
     return {c, sum, ship};
   }
-  addEventListener('click', e => {
+  addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     const d = b.dataset;
     if (d.cat) { cat = d.cat; list(); }
@@ -135,8 +135,11 @@ body.portal .chips{margin-bottom:18px}
       $('shpDone').innerHTML = '';
       SMSP.cart.add({id: p.id, title: p.title, price: p.price});
     }
-    if (d.q) { const c = items(), x = c.find(i => i.id === d.q); x.qty = Math.min(left(by(x.id)), x.qty + +d.d); SMSP.cart.set(c); }
-    if (d.rm && confirm('Вы уверены? Товар будет удалён из корзины.')) SMSP.cart.set(items().filter(x => x.id !== d.rm));
+    if (d.q) {
+      const c = items(), x = c.find(i => i.id === d.q); x.qty = Math.min(left(by(x.id)), x.qty + +d.d);
+      if (x.qty > 0 || await smsConfirm('Вы уверены? Товар будет удалён из корзины.')) SMSP.cart.set(c);
+    }
+    if (d.rm && await smsConfirm('Вы уверены? Товар будет удалён из корзины.')) SMSP.cart.set(items().filter(x => x.id !== d.rm));
     if (d.paid) {
       const list = SMSP.get('payments', []);
       if (!list.some(p => p.order === d.paid)) SMSP.set('payments', [{order: d.paid, date: new Date().toLocaleDateString('ru-RU'), title: 'Заказ ' + d.paid, sum: +d.sum}, ...list]);

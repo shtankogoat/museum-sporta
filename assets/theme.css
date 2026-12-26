@@ -1,27 +1,12 @@
 /* Layout in the manner of tutu.ru, in the museum's blue and white (2026-12-25). Loaded last on every page. */
 :root{--blue:#0259e4;--blue2:#0248b9;--tint:#eef3fd;--tint2:#e2ebfc;--r:22px}
 html body{background:#fff}
-html body .wrap{max-width:1380px;margin:0 auto;padding-left:clamp(14px,2vw,22px);padding-right:clamp(14px,2vw,22px)}
+html body .wrap{max-width:1240px;margin:0 auto;padding-left:clamp(14px,2vw,22px);padding-right:clamp(14px,2vw,22px)}
 html body section{background:#fff;padding:26px 0}
 
-/* header on the blue block */
-html body header{padding:14px 0;color:#fff}
-html body header .logo{color:#fff}
-html body header .logo i{border-radius:12px;box-shadow:0 0 0 2px #fff}
-header nav>.dd>a{color:#fff;border-color:transparent}
-header nav>.dd>a:hover,header nav>.dd>a.on{color:#fff;border-color:#fff}
-header nav .sub{color:#131519;border:0;border-radius:16px}
-header nav .sub a{color:#131519}
-header nav .sub a:hover{color:var(--blue)}
-html body header .fav-btn,html body header .burger{background:rgba(255,255,255,.16);border-color:transparent;color:#fff;border-radius:12px}
-html body header .fav-btn b{color:#fff}
-html body header .fav-btn:hover,html body header .burger:hover{background:rgba(255,255,255,.3);color:#fff}
-html body header .sup{background:#fff;color:var(--blue);border-radius:12px}
-html body header .sup:hover{background:var(--tint2)}
-html body header .me{background:#fff;color:var(--blue);border-color:#fff;border-radius:12px}
 
 /* blue first screen with the white sheet coming up over it */
-html body main>section.phead,html body main>section.hero{position:relative;background:var(--blue);color:#fff;padding:96px 0 62px;min-height:0;overflow:hidden}
+html body main>section.phead,html body main>section.hero{position:relative;background:var(--blue);color:#fff;padding:88px 0 58px;min-height:0;overflow:hidden}
 main>section.phead::after,main>section.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:30px;background:#fff;border-radius:32px 32px 0 0}
 main>.phead .h2,main>.phead h1,main>.hero h1{color:#fff;margin-bottom:10px}
 main>.phead em,main>.hero em{color:#fff}
@@ -71,9 +56,6 @@ html body .facts{gap:14px}
 html body .facts div{background:var(--tint);border-radius:var(--r);padding:22px 24px}
 html body .ticker{border:0;background:#fff}
 
-/* rounded blue footer */
-html body footer.bf{border-radius:32px 32px 0 0;margin-top:30px}
-html body footer.bf .cols,html body footer.bf .low{max-width:1336px;margin-left:auto;margin-right:auto}
 
 /* main page */
 .th-pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 26px}
@@ -97,25 +79,21 @@ html body .th-search button:hover{background:#013a96}
 .th-banner h2{font-size:clamp(22px,2.2vw,30px);line-height:1.2}
 .th-banner p{color:var(--mute)}
 .th-banner img{width:100%;height:100%;min-height:240px;max-height:320px;object-fit:cover;border-radius:var(--r)}
-html body .medal .wrap{background:var(--tint);border-radius:var(--r);max-width:1336px;width:calc(100% - clamp(28px,4vw,44px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding:24px 32px}
+html body .medal .wrap{background:var(--tint);border-radius:var(--r);max-width:1196px;width:calc(100% - clamp(28px,4vw,44px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding:24px 32px}
 html body .medal .stage{height:430px}
 html body .medal .coin{width:260px;height:270px}
 html body .medal .cta{margin-top:18px}
 /* coloured panels holding a row of white cards */
-html body #halls>.wrap,html body #services>.wrap,html body #tours>.wrap{background:var(--tint);border-radius:32px;max-width:1336px;width:calc(100% - clamp(28px,4vw,44px));padding:26px clamp(14px,2vw,26px)}
+html body #halls>.wrap,html body #services>.wrap,html body #tours>.wrap{background:var(--tint);border-radius:32px;max-width:1196px;width:calc(100% - clamp(28px,4vw,44px));padding:26px clamp(14px,2vw,26px)}
 html body #services>.wrap{background:var(--blue)}
 html body #services .h2,html body #services .h2 em{color:#fff}
 html body :is(#halls,#services,#tours) :is(.hall,.hc,.tc){background:#fff}
 @media(max-width:900px){.th-banner,html body .medal .wrap{grid-template-columns:minmax(0,1fr)}.th-banner img{max-height:230px}.th-search{grid-template-columns:1fr 1fr}.th-search>:first-child{grid-column:1/-1;border-radius:12px 12px 0 0!important}html body .th-search button{grid-column:1/-1;border-radius:0 0 12px 12px}.th-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.th-tabs a{width:auto;font-size:12px}.th-tabs i{width:52px;height:52px}html body .medal .wrap{padding:18px}html body .medal .stage{height:360px}}
 html body main>.th-hero{display:block}
 html body main>.th-hero>.wrap{display:block;width:auto}
-html body main>section.phead.phead{background:var(--blue);padding:96px 0 62px}
 html body .facts div{padding:22px 24px!important;border:0!important}
 
 /* one narrow centred column: nothing runs edge to edge except the blue top and footer */
-html body .wrap{max-width:1240px}
-html body .medal .wrap,html body #halls>.wrap,html body #services>.wrap,html body #tours>.wrap{max-width:1196px}
-html body footer.bf .cols,html body footer.bf .low{max-width:1196px}
 html body :is(.ticker,.strip){max-width:1196px;width:calc(100% - clamp(28px,4vw,44px));margin-left:auto;margin-right:auto}
 html body .ticker{background:var(--tint);border-radius:var(--r);padding:14px 0;overflow:hidden}
 html body .ticker img{mix-blend-mode:multiply}
@@ -140,5 +118,131 @@ html body .medal .orbit{bottom:82px}
 html body .medal .cap{bottom:54px}
 @media(max-width:900px){html body .medal .stage{height:400px}html body .medal .orbit{bottom:96px}}
 html body .h2 em{font-style:normal;font-weight:800}
-html body header .hr .sup{background:#fff;color:var(--blue)}
-html body header .hr .sup:hover{background:var(--tint2)}
+
+/* hero icon tabs: white circle with a blue icon on hover, label stays white */
+html body .th-tabs a,html body .th-tabs a:hover{color:#fff}
+html body .th-tabs a:hover i{background:#fff;color:#0259e4}
+html body .th-tabs a:hover svg{stroke:#0259e4}
+
+html body .wrap.row,html body main .halls>.hall{width:calc(100% - clamp(28px,4vw,44px));max-width:1196px;margin-left:auto;margin-right:auto}
+
+/* smooth scrolling and motion */
+html{scroll-behavior:smooth}
+html body :is(a,button,input,select,textarea,summary,.card,.chip,.btn,.hc,.tc,.hall,.story,.lk,.menu,.sub){transition:color .25s ease,background-color .25s ease,border-color .25s ease,box-shadow .25s ease,opacity .25s ease,transform .25s ease,visibility .25s ease}
+@keyframes th-in{from{opacity:0}}
+@keyframes th-pop{from{opacity:0;translate:0 -6px}}
+/* no fade-in of page content: it flashed white on every page change */
+html body .ux-pop,html body .ux-dlg,html body .menu.open{animation:th-pop .25s ease}
+html body .toast{animation:th-in .25s ease}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html body *,html body *::before,html body *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+html body main>section.phead.phead{background:var(--blue);padding:88px 0 58px!important;min-height:0}
+html body main>section.phead .wrap :is(h1,.h2){font-size:clamp(24px,2.4vw,32px);margin:2px 0 6px}
+html body main>section.phead .wrap .lead{font-size:15px;max-width:760px;margin-top:4px}
+.ph-search{display:flex;gap:2px;margin-top:16px;background:#9cc0ff;padding:2px;border-radius:14px}
+.ph-search input{flex:1;min-width:0;height:52px;border:0!important;border-radius:12px 0 0 12px!important;padding:0 18px;background:#fff;color:#131519}
+.ph-search button{height:52px;padding:0 28px;border:0;border-radius:0 12px 12px 0;background:#0248b9;color:#fff;font:800 15px Manrope,system-ui,sans-serif;cursor:pointer}
+.ph-search button:hover{background:#013a96}
+html body main>section.phead.slim{background:#fff!important;padding:88px 0 0!important}
+html body main>section.phead.slim::after{display:none}
+html body main>section.phead.slim .wrap :is(h1,.h2){color:#131519}
+html body main>section.phead.slim .wrap :is(.h2 em){color:#0259e4}
+html body main>section.phead.slim .wrap .eyebrow{color:#0259e4}
+html body main>section.phead.slim .wrap .lead{color:#4a5368}
+
+/* dropdowns inside the hero search are fields, not the search button */
+html body .th-search .ux{display:flex;width:100%}
+html body .th-search .ux button.ux-btn{height:58px;padding:0 18px;border:0;border-radius:0;background:#fff;color:#131519;font-weight:500}
+html body .th-search .ux button.ux-btn:hover,html body .th-search .ux.open button.ux-btn{background:#eef3fd;color:#0259e4}
+
+/* section pages: title, badges, search */
+.ph-pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+html body main>section.phead .ph-pills span{background:rgba(255,255,255,.18);border-radius:10px;padding:5px 12px;font-weight:700;font-size:13px;color:#fff}
+
+/* header: one for every page. Logo left; links, buttons of one shape and burger right */
+html body header{background:var(--blue);color:#fff;padding:11px 0}
+html body header .wrap{height:42px;justify-content:flex-start;gap:0}
+html body header .logo{color:#fff;flex:none}
+html body header .logo i{width:42px;height:42px;border-radius:12px;box-shadow:0 0 0 2px #fff}
+html body header .logo:hover,html body header .logo:hover span{color:#fff;opacity:.85}
+html body header nav#nav{margin:0 0 0 auto;gap:20px;font-size:15px;white-space:nowrap}
+html body header nav#nav>.dd:nth-child(6),html body header nav#nav>.dd:nth-child(7){display:none}
+header nav>.dd>a{color:#fff;border-color:transparent}
+header nav>.dd>a:hover,header nav>.dd>a.on{color:#fff;border-color:#fff}
+header nav .sub{color:#131519;border:0;border-radius:16px}
+header nav .sub a{color:#131519}
+header nav .sub a:hover{color:var(--blue)}
+html body header .hr{display:flex;align-items:center;gap:8px;margin-left:24px;flex:none}
+html body header .hr :is(.fav-btn,.sup,.me){box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;flex:none;margin:0;padding:0 14px;border:0;border-radius:12px;font:800 14px Manrope,system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+html body header .hr :is(.fav-btn,.sup){background:rgba(255,255,255,.18);color:#fff}
+html body header .hr :is(.fav-btn,.sup):hover{background:rgba(255,255,255,.32);color:#fff;transform:none}
+html body header .hr .fav-btn{order:1;font-size:0}
+html body header .hr .sup{order:2}
+html body header .fav-btn>span{display:none}
+html body header .fav-btn::before{content:"";width:18px;height:18px;flex:none;background:currentColor;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21S3 15.500 3 9a5 5 0 019-3 5 5 0 019 3c0 6.500-9 12-9 12z'/%3E%3C/svg%3E");-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+html body header .fav-btn::after{content:"Избранное";font-size:14px}
+html body header .fav-btn b{order:2;font-size:12px;color:#fff;background:rgba(255,255,255,.22);border-radius:8px;padding:1px 6px}
+html body header .hr .me{order:3;width:42px;padding:0;background:#fff;color:var(--blue)}
+html body header .hr .me.guest{width:auto;padding:0 14px}
+html body header .me.guest::after{content:"Войти"}
+html body header .hr .me:hover{background:var(--tint2);color:var(--blue);transform:none}
+html body header .hr .burger{order:4;display:flex;width:42px;height:42px;flex:none;border:0;border-radius:12px;background:none;color:#fff;font-size:24px;cursor:pointer}
+html body header .hr .burger:hover{background:rgba(255,255,255,.18);color:#fff}
+@media(max-width:1180px){html body header nav#nav{display:none}html body header .hr{margin-left:auto}}
+@media(max-width:640px){html body header .logo{font-size:13px;gap:8px}html body header .logo i{width:38px;height:38px}html body header .hr{gap:4px}html body header .hr .sup{display:none}
+html body header .hr .fav-btn{width:42px;padding:0}html body header .fav-btn::after,html body header .fav-btn b{display:none}html body header .hr .me.guest{padding:0 12px}html body header .me.guest svg{display:none}}
+@media(max-width:350px){html body header .hr .fav-btn{display:none}}
+
+/* nothing moves just because a page was opened: transitions switch on after load (footer.js adds .ready) */
+html:not(.ready) *,html:not(.ready) *::before,html:not(.ready) *::after{transition:none!important}
+
+/* the full menu behind the burger */
+html body .menu.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));align-content:start;align-items:start;gap:28px 32px;padding:78px max(clamp(14px,2vw,22px),calc((100% - 1196px)/2)) 32px;background:#fff}
+html body .menu>.x{position:absolute;top:14px;right:max(clamp(14px,2vw,22px),calc((100% - 1196px)/2));width:42px;height:42px;border:0;border-radius:12px;background:var(--tint);font-size:26px;cursor:pointer}
+html body .menu>.x:hover{background:var(--blue);color:#fff}
+html body .menu .dd{border:0;padding:0}
+html body .menu a{color:#131519;border:0;font-family:Manrope,system-ui,sans-serif}
+html body .menu a:hover{color:var(--blue);padding-left:0}
+html body .menu .dd>a{font-size:20px;font-weight:800;padding:0 0 6px}
+html body .menu .sub{display:flex;flex-direction:column;gap:0}
+html body .menu .sub a{font-size:15px;font-weight:600;padding:5px 0}
+
+/* 404: thin header, white page */
+.nf{padding-top:118px!important;text-align:center}
+.nf svg{width:min(300px,70vw);height:auto;display:block;margin:0 auto 14px}
+.nf h1{font-size:clamp(28px,3vw,38px);line-height:1.2}
+.nf p{color:var(--mute);max-width:420px;margin:8px auto 22px}
+html body .nf .btn,html body .nfp .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none}
+html body .nf .btn{padding:18px 40px;font-size:17px}
+html body :is(.nf,.nfp) .btn:hover{background:var(--blue2)}
+.nfp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center}
+.nfp h2{font-size:clamp(22px,2.2vw,30px);line-height:1.2}
+.nfp p{color:var(--mute);margin:6px 0 18px}
+.nfp img{width:100%;height:260px;object-fit:cover;border-radius:28px;display:block}
+@media(max-width:700px){.nfp{grid-template-columns:minmax(0,1fr)}}
+
+/* menu like tutu.ru: a compact panel under the burger, icons in rows */
+html body .menu.on{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;position:absolute;inset:auto;top:66px;right:max(clamp(14px,2vw,22px),calc((100% - 1196px)/2));width:min(330px,calc(100% - 24px));max-height:calc(100dvh - 82px);overflow:auto;background:#fff;border-radius:16px;padding:8px 16px 12px;box-shadow:0 18px 44px rgba(6,22,56,.22);animation:th-pop .2s ease}
+body:has(.menu.on){overflow:auto!important}
+html body .menu>.x{display:none}
+html body .menu .dd{flex:none}
+html body .menu .dd>a{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;line-height:1.3;padding:9px 0}
+html body .menu .dd>a::before{content:"";flex:none;width:21px;height:21px;background:#0259e4;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+html body .menu .sub{padding:0 0 4px 33px}
+html body .menu .sub a{font-size:14px;font-weight:500;padding:5px 0}
+html body .menu .dd:last-child{border-top:1px solid #e3e8f2;margin-top:8px;padding-top:8px}
+html body .menu .dd:last-child>a{display:none}
+html body .menu .dd:last-child .sub{padding:0}
+html body .menu .dd:last-child .sub a{font-size:15px;font-weight:600;padding:8px 0}
+@media(min-width:1181px){html body .menu .dd:not(:last-child) .sub{display:none}}
+html body header .burger[aria-expanded=true]{font-size:0}
+html body header .burger[aria-expanded=true]::after{content:"✕";font-size:22px}
+html body .menu .dd:nth-of-type(1){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%209l8-5%208%205M6%2010v8M10%2010v8M14%2010v8M18%2010v8M4%2020h16%27/%3E%3C/svg%3E")}
+html body .menu .dd:nth-of-type(2){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%204h7v7H4zM13%204h7v7h-7zM4%2013h7v7H4zM13%2013h7v7h-7z%27/%3E%3C/svg%3E")}
+html body .menu .dd:nth-of-type(3){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%205h16v11H4zM12%2016v4M8%2020h8M7%2013l3-4%203%203%202-2%202%203%27/%3E%3C/svg%3E")}
+html body .menu .dd:nth-of-type(4){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%208h16v11H4zM9%208V5h6v3M4%2013h16%27/%3E%3C/svg%3E")}
+html body .menu .dd:nth-of-type(5){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%204h12v16H6zM9%208h6M9%2012h6M9%2016h4%27/%3E%3C/svg%3E")}
+html body .menu .dd:nth-of-type(6){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%278%27%20cy%3D%279%27%20r%3D%273%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%279%27%20r%3D%273%27/%3E%3Cpath%20d%3D%27M3%2019c0-4%2010-4%2010%200M11%2019c0-4%2010-4%2010%200%27/%3E%3C/svg%3E")}
+html body .menu .dd:nth-of-type(7){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%208h12l1%2012H5zM9%2010V7a3%203%200%200%201%206%200v3%27/%3E%3C/svg%3E")}
+html body .menu .dd:nth-of-type(8){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021s-7-6-7-11a7%207%200%200%201%2014%200c0%205-7%2011-7%2011z%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2710%27%20r%3D%272.5%27/%3E%3C/svg%3E")}

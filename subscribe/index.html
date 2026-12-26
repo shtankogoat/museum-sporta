@@ -74,7 +74,7 @@ body.portal .phead .lead{margin-top:12px}
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section class="tt-blue"><div class="wrap">
   <h2 class="sbs-h">Условия</h2>
   <div class="g2">
     <div class="card"><h3>Оплата и отмена</h3><ul class="list"><li>Подписка оформляется на месяц или на год.</li><li>Автопродление можно отключить, подписку — отменить.</li><li>Порядок возврата средств и платёжный сервис уточняются.</li><li>Все цены на странице — пример.</li></ul></div>
@@ -99,7 +99,7 @@ body.portal .phead .lead{margin-top:12px}
       <div><span class="price">${rub(price)}</span> в месяц · пример</div><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>
       <button class="btn sm" type="button" data-plan="${k}">${s?.plan === n ? 'Текущий тариф' : 'Выбрать'}</button></div>`).join('');
   }
-  addEventListener('click', e => {
+  addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.plan) {
       chosen = b.dataset.plan;
@@ -109,7 +109,7 @@ body.portal .phead .lead{margin-top:12px}
       if (u) { f.elements.name.value = u.name; f.elements.email.value = u.email; }
       f.hidden = false; f.scrollIntoView({block: 'center'});
     }
-    if (b.id === 'sbsCancel' && confirm('Вы уверены? Расширенный доступ будет отключён.')) { SMSP.set('sub', null); location.reload(); }
+    if (b.id === 'sbsCancel' && await smsConfirm('Вы уверены? Расширенный доступ будет отключён.', 'Отключить')) { SMSP.set('sub', null); location.reload(); }
     if (b.id === 'sbsCopy') navigator.clipboard?.writeText($('sbsCite').textContent).then(() => SMSP.toast('Скопировано'), () => SMSP.toast('Не удалось скопировать'));
   });
   $('sbsForm').onsubmit = e => {
